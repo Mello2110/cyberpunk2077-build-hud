@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CP2077 // v2.51 Modular Build HUD</title>
-  <meta name="description" content="Modularer Cyberpunk 2077 (Patch 2.51 / Phantom Liberty) Build-Planner mit 173 Perks, 99 Cyberware-Implantaten, 17 Quickhacks, 51 Waffen, URL-Sharing & JSON/KI-Export — komplett ohne Account." />
+  <meta name="description" content="Modular Cyberpunk 2077 (Patch 2.51 / Phantom Liberty) Build Planner with 173 Perks, 99 Cyberware implants, 17 Quickhacks, 51 Weapons, URL sharing & JSON/AI export — no account required." />
   <meta name="theme-color" content="#07080d" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="CP2077 // v2.51 Modular Build HUD" />
-  <meta property="og:description" content="Interaktiver Cyberpunk 2077 Patch 2.51 Build-Planner für Netrunner, Sandevistan, Berserk & Chrome Compressor. Lokal speichern, per Link teilen oder per KI-Prompt importieren." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307080d'/%3E%3Cpolygon points='16,3 28,10 28,22 16,29 4,22 4,10' fill='none' stroke='%23fcee09' stroke-width='2.4'/%3E%3Cpolyline points='10,16 14.5,20.5 22,12' fill='none' stroke='%2300f0ff' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E" />
+  <meta property="og:description" content="Interactive Cyberpunk 2077 Patch 2.51 Build Planner for Netrunner, Sandevistan, Berserk & Chrome Compressor. Save locally, share via URL or import via AI prompt." />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -121,9 +121,10 @@
     .brand-area {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       min-width: 0;
       flex: 1 1 auto;
+      overflow: hidden;
     }
 
     .brand-badge {
@@ -146,8 +147,11 @@
       background: var(--bg-canvas);
       border: 1px solid rgba(0, 240, 255, 0.35);
       border-radius: 0;
-      padding: 4px 6px;
-      max-width: 165px;
+      padding: 3px 6px;
+      height: 26px;
+      min-width: 72px;
+      max-width: 155px;
+      flex: 0 1 135px;
       cursor: pointer;
       outline: none;
     }
@@ -185,9 +189,10 @@
     .build-title-wrap {
       display: flex;
       align-items: center;
-      min-width: 120px;
-      max-width: 280px;
-      flex: 0 1 auto;
+      min-width: 60px;
+      max-width: 260px;
+      flex: 1 1 120px;
+      overflow: hidden;
     }
 
     .build-title-display {
@@ -267,8 +272,18 @@
     .header-counters {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
+    }
+
+    @media (max-width: 1460px) {
+      .top-bar { gap: 6px; padding: 0 10px; }
+      .brand-area { gap: 5px; }
+      .preset-select { max-width: 118px; flex-basis: 105px; font-size: 10px; }
+      .build-title-display { font-size: 11.5px; padding: 2px 4px; }
+      .mode-btn { font-size: 9.8px; padding: 2px 5px; }
+      .counter-chip { font-size: 10px; padding: 2px 5px; gap: 3px; }
+      .hdr-btn, .reset-btn { font-size: 9.8px; padding: 3px 6px; gap: 3px; }
     }
 
     .counter-chip {
@@ -1033,7 +1048,7 @@
        ========================================================================== */
     .inspector-footer {
       display: grid;
-      grid-template-columns: 255px 1fr;
+      grid-template-columns: 255px 1fr 196px;
       align-items: center;
       gap: 18px;
       height: 112px;
@@ -1170,6 +1185,100 @@
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
+    }
+
+    .insp-brand-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      height: 100%;
+      padding-left: 16px;
+      border-left: 1px solid var(--border-subtle);
+      min-width: 0;
+    }
+
+    .insp-brand-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.14s ease;
+    }
+
+    .insp-brand-head:hover {
+      color: var(--accent-cyan);
+    }
+
+    .mellow-mark-svg {
+      width: 26px;
+      height: auto;
+      flex-shrink: 0;
+      color: var(--accent-cyan);
+      filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.35));
+    }
+
+    .insp-brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .insp-brand-by {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .insp-brand-name {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .insp-brand-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .insp-brand-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex: 1;
+      padding: 4px 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--text-secondary);
+      background: var(--bg-row);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .insp-brand-link:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.08);
+    }
+
+    .insp-brand-link.coffee:hover {
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+      background: rgba(252, 238, 9, 0.08);
     }
 
     /* ==========================================================================
@@ -1480,7 +1589,14 @@
     <header class="top-bar">
       <div class="brand-area">
         <div class="brand-badge" title="CP2077 // v2.51 MODULAR HUD">
-          <svg class="hud-ico brand" viewBox="0 0 24 24"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/><polyline points="7.5 12 11 15.5 16.5 9"/></svg>
+          <svg class="hud-ico brand" viewBox="0 0 512 512" style="width:22px;height:22px;stroke:none;" aria-hidden="true">
+            <polygon points="256,42 442,149 442,363 256,470 70,363 70,149" fill="#090b12" stroke="#fcee09" stroke-width="26"/>
+            <polygon points="256,154 344,205 344,307 256,358 168,307 168,205" fill="#121c29" stroke="#00f0ff" stroke-width="18"/>
+            <rect x="204" y="216" width="104" height="20" fill="#fcee09"/>
+            <rect x="204" y="246" width="76" height="20" fill="#00f0ff"/>
+            <rect x="288" y="246" width="20" height="20" fill="#ff2a6d"/>
+            <rect x="204" y="276" width="90" height="20" fill="#ff9e00"/>
+          </svg>
         </div>
         <select class="preset-select" id="preset-select" title="Build-Preset oder gespeichertes Build wählen"></select>
         <button class="del-build-btn" id="btn-delete-build" type="button" title="Gespeichertes Build löschen">
@@ -1510,15 +1626,19 @@
       </div>
 
       <div class="header-counters">
-        <button class="hdr-btn save-accent" id="btn-save-build" type="button" title="Aktuelles Build lokal speichern">
+        <div class="mode-toggle" role="group" aria-label="Language Switch" title="Language / Sprache">
+          <button class="mode-btn active" id="btn-lang-en" type="button">EN</button>
+          <button class="mode-btn" id="btn-lang-de" type="button">DE</button>
+        </div>
+        <button class="hdr-btn save-accent" id="btn-save-build" type="button" title="Save current build locally">
           <svg class="hud-ico sm" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><rect x="8" y="14" width="8" height="7"/></svg>
           <span>SAVE</span>
         </button>
-        <button class="hdr-btn" id="btn-share-url" type="button" title="Build-Link in Zwischenablage kopieren">
+        <button class="hdr-btn" id="btn-share-url" type="button" title="Copy shareable build link">
           <svg class="hud-ico sm" viewBox="0 0 24 24"><path d="M10 14l4-4"/><path d="M13 7l2-2a4 4 0 0 1 6 6l-2 2"/><path d="M11 17l-2 2a4 4 0 0 1-6-6l2-2"/></svg>
           <span>LINK</span>
         </button>
-        <button class="hdr-btn" id="btn-json-modal" type="button" title="Build als JSON importieren oder exportieren">
+        <button class="hdr-btn" id="btn-json-modal" type="button" title="Import or export build as JSON">
           <svg class="hud-ico sm" viewBox="0 0 24 24"><polyline points="8 4 4 8 4 16 8 20"/><polyline points="16 4 20 8 20 16 16 20"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
           <span>JSON</span>
         </button>
@@ -1542,7 +1662,7 @@
             <span class="panel-title">Attributes &amp; Perks</span>
             <span class="panel-meta" id="meta-attr-summary">INT 20 · TECH 20 · REF 20 · BODY 15 · COOL 6</span>
           </div>
-          <button class="btn-catalog" id="btn-open-perks" type="button">+ PERKS WÄHLEN</button>
+          <button class="btn-catalog" id="btn-open-perks" type="button">+ SELECT PERKS</button>
         </div>
         <div class="panel-body">
           <div class="attr-dynamic-grid" id="mount-attr-grid">
@@ -1559,7 +1679,7 @@
             <svg class="hud-ico yellow" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/><line x1="9" y1="2" x2="9" y2="6"/><line x1="15" y1="2" x2="15" y2="6"/><line x1="9" y1="18" x2="9" y2="22"/><line x1="15" y1="18" x2="15" y2="22"/><line x1="2" y1="9" x2="6" y2="9"/><line x1="2" y1="15" x2="6" y2="15"/><line x1="18" y1="9" x2="22" y2="9"/><line x1="18" y1="15" x2="22" y2="15"/></svg>
             <span class="panel-serial">CW.02</span>
             <span class="panel-title">Cyberware</span>
-            <span class="panel-meta" id="meta-cw-slots">0 AKTIV</span>
+            <span class="panel-meta" id="meta-cw-slots">0 ACTIVE</span>
           </div>
           <button class="btn-catalog" id="btn-open-cw" type="button">+ CYBERWARE</button>
         </div>
@@ -1601,7 +1721,7 @@
               <span class="panel-serial">OS.03</span>
               <span class="panel-title" id="os-card-header-title">OS Module</span>
             </div>
-            <button class="btn-catalog" id="btn-switch-os" type="button">WECHSELN</button>
+            <button class="btn-catalog" id="btn-switch-os" type="button">SWITCH</button>
           </div>
           <div class="panel-body os-telemetry-body" id="mount-os-card"></div>
         </div>
@@ -1613,9 +1733,9 @@
               <svg class="hud-ico yellow" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
               <span class="panel-serial">WPN.04</span>
               <span class="panel-title">Weapons</span>
-              <span class="panel-meta" id="meta-wpn-count">0 AKTIV</span>
+              <span class="panel-meta" id="meta-wpn-count">0 ACTIVE</span>
             </div>
-            <button class="btn-catalog" id="btn-open-wpn" type="button">+ WAFFEN</button>
+            <button class="btn-catalog" id="btn-open-wpn" type="button">+ WEAPONS</button>
           </div>
           <div class="panel-body">
             <div class="wpn-list" id="mount-wpn"></div>
@@ -1655,12 +1775,27 @@
       </div>
       <div class="insp-detail-col">
         <div class="insp-header-line">
-          <div class="insp-item-title" id="insp-title">Modular Build Planner Bereit</div>
+          <div class="insp-item-title" id="insp-title">Modular Build Planner Ready</div>
           <span class="insp-item-status" id="insp-status">PATCH 2.51</span>
-          <span class="insp-item-source" id="insp-source">L-Klick +1 · R-Klick -1 · Shift+Klick Max</span>
+          <span class="insp-item-source" id="insp-source">L-Click +1 · R-Click -1 · Shift+Click Max</span>
         </div>
         <div class="insp-item-desc" id="insp-desc">
-          Wähle über "+ PERKS WÄHLEN", "+ CYBERWARE", "+ HACKS" oder "+ WAFFEN" beliebige Bausteine aus dem Katalog aus. Fahre mit der Maus über ein Element für Details, Level-Anforderungen und Synergien.
+          Select any modules from the catalog via "+ SELECT PERKS", "+ CYBERWARE", "+ HACKS", or "+ WEAPONS". Hover over any element for details, level requirements, and synergies.
+        </div>
+      </div>
+      <div class="insp-brand-col">
+        <a class="insp-brand-head" href="https://github.com/Mello2110" target="_blank" rel="noopener noreferrer" title="Mellow Solutions auf GitHub">
+          <svg class="mellow-mark-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238 116" fill="currentColor" aria-hidden="true">
+            <polygon points="181.0,0.0 201.0,0.0 202.0,1.0 212.0,3.0 223.0,9.0 232.0,18.0 237.0,27.0 219.0,36.0 217.0,36.0 215.0,32.0 209.0,26.0 197.0,21.0 184.0,21.0 177.0,24.0 173.0,29.0 173.0,36.0 178.0,41.0 185.0,44.0 188.0,44.0 193.0,46.0 197.0,46.0 198.0,47.0 209.0,49.0 223.0,55.0 227.0,58.0 232.0,64.0 236.0,74.0 236.0,85.0 235.0,86.0 234.0,93.0 230.0,100.0 220.0,109.0 210.0,113.0 202.0,114.0 201.0,115.0 186.0,115.0 185.0,114.0 175.0,113.0 174.0,112.0 166.0,110.0 153.0,103.0 145.0,96.0 144.0,96.0 130.0,83.0 130.0,82.0 90.0,39.0 68.0,64.0 68.0,65.0 59.0,73.0 54.0,72.0 25.0,39.0 23.0,41.0 23.0,45.0 22.0,46.0 22.0,63.0 23.0,64.0 24.0,71.0 31.0,83.0 35.0,87.0 44.0,92.0 51.0,93.0 52.0,94.0 60.0,94.0 61.0,93.0 65.0,93.0 73.0,90.0 82.0,84.0 95.0,71.0 95.0,70.0 102.0,62.0 116.0,78.0 112.0,84.0 96.0,100.0 86.0,107.0 75.0,112.0 69.0,113.0 68.0,114.0 64.0,114.0 63.0,115.0 48.0,115.0 47.0,114.0 38.0,113.0 27.0,108.0 19.0,102.0 11.0,93.0 5.0,82.0 5.0,80.0 2.0,73.0 2.0,70.0 1.0,69.0 1.0,64.0 0.0,63.0 0.0,44.0 1.0,43.0 1.0,38.0 2.0,37.0 3.0,29.0 5.0,25.0 5.0,22.0 7.0,18.0 7.0,15.0 8.0,14.0 11.0,3.0 23.0,3.0 31.0,11.0 31.0,12.0 36.0,17.0 36.0,18.0 41.0,23.0 41.0,24.0 46.0,29.0 46.0,30.0 57.0,43.0 63.0,37.0 63.0,36.0 79.0,18.0 79.0,17.0 86.0,10.0 86.0,9.0 88.0,7.0 91.0,7.0 100.0,16.0 100.0,17.0 115.0,33.0 115.0,34.0 129.0,49.0 129.0,50.0 141.0,62.0 141.0,63.0 161.0,82.0 168.0,87.0 176.0,91.0 178.0,91.0 182.0,93.0 187.0,93.0 188.0,94.0 197.0,94.0 198.0,93.0 202.0,93.0 207.0,91.0 212.0,86.0 212.0,84.0 213.0,83.0 213.0,78.0 208.0,72.0 199.0,68.0 196.0,68.0 195.0,67.0 192.0,67.0 191.0,66.0 176.0,63.0 162.0,57.0 155.0,50.0 152.0,44.0 152.0,42.0 150.0,40.0 141.0,50.0 139.0,50.0 126.0,35.0 143.0,18.0 151.0,12.0 166.0,4.0 168.0,4.0 172.0,2.0 175.0,2.0 176.0,1.0 180.0,1.0" />
+          </svg>
+          <div class="insp-brand-text">
+            <span class="insp-brand-by">BUILT BY</span>
+            <span class="insp-brand-name">MELLOW SOLUTIONS</span>
+          </div>
+        </a>
+        <div class="insp-brand-links">
+          <a class="insp-brand-link" href="https://github.com/Mello2110" target="_blank" rel="noopener noreferrer" title="GitHub Profil">GITHUB</a>
+          <a class="insp-brand-link coffee" href="https://buymeacoffee.com/mellowsolutions" target="_blank" rel="noopener noreferrer" title="Buy Me a Coffee">COFFEE</a>
         </div>
       </div>
     </footer>
@@ -1672,14 +1807,14 @@
   <div class="modal-backdrop" id="modal-catalog">
     <div class="modal-box">
       <div class="modal-head">
-        <span class="modal-title" id="catalog-modal-title">KATALOG AUSWAHL</span>
-        <button class="modal-close" id="btn-close-catalog" type="button">SCHLIESSEN [ESC]</button>
+        <span class="modal-title" id="catalog-modal-title">CATALOG SELECTION</span>
+        <button class="modal-close" id="btn-close-catalog" type="button">CLOSE [ESC]</button>
       </div>
       <div class="catalog-toolbar">
-        <input class="catalog-search" id="catalog-search" type="text" placeholder="Suchen nach Name, Effekt oder Stichwort..." />
+        <input class="catalog-search" id="catalog-search" type="text" placeholder="Search by name, effect, or keyword..." />
         <div class="filter-pills" id="catalog-subfilters"></div>
         <div class="filter-pills">
-          <button class="filter-pill active" data-dlc="all" type="button">ALLE</button>
+          <button class="filter-pill active" data-dlc="all" type="button" id="btn-dlc-all">ALL</button>
           <button class="filter-pill" data-dlc="base" type="button">BASE</button>
           <button class="filter-pill" data-dlc="pl" type="button">PL</button>
         </div>
@@ -1694,30 +1829,36 @@
   <div class="modal-backdrop" id="modal-json">
     <div class="modal-box compact">
       <div class="modal-head">
-        <span class="modal-title">BUILD JSON IMPORT / EXPORT</span>
-        <button class="modal-close" id="btn-close-json" type="button">SCHLIESSEN [ESC]</button>
+        <span class="modal-title" id="json-modal-title">BUILD JSON IMPORT / EXPORT</span>
+        <button class="modal-close" id="btn-close-json" type="button">CLOSE [ESC]</button>
       </div>
       <div class="json-body">
         <div class="ai-prompt-bar">
           <div class="ai-prompt-info">
             <svg class="hud-ico yellow" style="width:18px;height:18px;" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
             <div class="ai-prompt-text">
-              <span class="ai-prompt-title">KI-AGENT EXPORT-PROMPT</span>
-              <span class="ai-prompt-sub">Kopiert Schema, Regeln &amp; alle 352 IDs, damit ein KI-Agent dein Build direkt importierbar ausgibt.</span>
+              <span class="ai-prompt-title" id="ai-prompt-title">AI AGENT EXPORT PROMPT</span>
+              <span class="ai-prompt-sub" id="ai-prompt-sub">Copies schema, rules &amp; all 352 IDs so any AI agent can output an importable build.</span>
             </div>
           </div>
-          <button class="hdr-btn yellow-accent" id="btn-copy-ai-prompt" type="button" title="Prompt für KI-Agents in Zwischenablage kopieren">
+          <button class="hdr-btn yellow-accent" id="btn-copy-ai-prompt" type="button" title="Copy prompt for AI agents to clipboard">
             <svg class="hud-ico sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11"/><path d="M5 15H4V4h11v1"/></svg>
-            <span id="ai-prompt-btn-label">KI-PROMPT KOPIEREN</span>
+            <span id="ai-prompt-btn-label">COPY AI PROMPT</span>
           </button>
         </div>
-        <textarea class="json-textarea" id="json-textarea" spellcheck="false" placeholder="Füge hier ein Build-JSON zum Importieren ein..."></textarea>
+        <textarea class="json-textarea" id="json-textarea" spellcheck="false" placeholder="Paste build JSON here to import..."></textarea>
         <div class="json-actions">
-          <span class="json-status" id="json-status">Bereit für Export oder Import</span>
-          <div style="display:flex; gap:6px;">
-            <button class="hdr-btn" id="btn-json-copy" type="button">KOPIEREN</button>
-            <button class="hdr-btn save-accent" id="btn-json-import" type="button">JSON IMPORTIEREN</button>
+          <span class="json-status" id="json-status">Ready for export or import</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <input type="file" id="json-file-input" accept=".json,application/json" style="display:none;" />
+            <button class="hdr-btn" id="btn-json-file" type="button" title="Load .json file from disk">.JSON LOAD</button>
+            <button class="hdr-btn" id="btn-json-download" type="button" title="Download build as .json file">.JSON SAVE</button>
+            <button class="hdr-btn" id="btn-json-copy" type="button">COPY</button>
+            <button class="hdr-btn save-accent" id="btn-json-import" type="button">IMPORT JSON</button>
           </div>
+        </div>
+        <div id="json-backup-note" style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);border-top:1px solid var(--border-subtle);padding-top:6px;">
+          NOTE: Builds auto-save to your browser's localStorage. For permanent backups or switching devices, download a .json file or copy a LINK.
         </div>
       </div>
     </div>
@@ -3314,6 +3455,372 @@
     /* ========================================================================
        INDEX LOOKUP MAPS & APPLICATION STATE
        ======================================================================== */
+    const DB_EN = {
+      // === ATTRIBUTES (5) ===
+      attr_int: { desc: "Governs RAM capacity, Quickhack damage, Overclock, plus Smart Weapon target lock and damage (tier thresholds: 4 / 9 / 15 / 20).", src: "Base 3 · Max 20" },
+      attr_tech: { desc: "Increases Armor, unlocks Cyberware slots (License to Chrome, Ambidextrous), +50 Cyberware Capacity (Edgerunner), plus Tech Weapon and Grenade perks.", src: "Base 3 · Max 20" },
+      attr_ref: { desc: "Increases Crit Chance, unlocks Dash/Air Dash, plus perks for Submachine Guns (SMG), Assault Rifles (AR), and Blades.", src: "Base 3 · Max 20" },
+      attr_body: { desc: "Increases Max Health (+2 HP per point), unlocks Adrenaline Rush, plus perks for Shotguns, LMGs, and Blunt melee weapons.", src: "Base 3 · Max 20" },
+      attr_cool: { desc: "Increases Crit Damage, unlocks Stealth perks, Precision Rifles/Snipers/Thrown weapons, and the Patch 2.5 Dual-Wielding branch for Pistols & Revolvers.", src: "Base 3 · Max 20" },
+
+      // === PERKS (173) ===
+      pk_eye: { desc: "Automatically highlights nearby cameras and access points. Required root node for Optimization and Hack Queue.", src: "Intelligence Tier 4 (Left)" },
+      pk_opt: { desc: "-35% RAM cost for Quickhacks used on devices and cameras.", src: "Intelligence Tier 4 (req. Eye in the Sky)" },
+      pk_ee: { desc: "Rank 1: +10% RAM recovery rate. Rank 2: +60% Quickhack damage against targets affected by Control, Covert, or Distract Quickhacks.", src: "Intelligence Tier 4 (Center)" },
+      pk_hq: { desc: "Unlocks Quickhack queues (2 slots) and increases upload speed of the second queued Quickhack by +30%.", src: "Intelligence Tier 9 (req. Optimization)" },
+      pk_fbl: { desc: "+25% RAM recovery rate for each active Quickhack queued on an enemy.", src: "Intelligence Tier 9 (req. Hack Queue)" },
+      pk_pp: { desc: "Proximate Propagation (1/1): Reduces Quickhack RAM cost the closer you are to the target (up to -35% at close range).", src: "Intelligence Tier 9 (req. Embedded Exploit)" },
+      pk_oc: { desc: "Allows casting Quickhacks using Health (10 HP per RAM) when you run out of available RAM.", src: "Intelligence Tier 15 (req. Embedded Exploit)" },
+      pk_sub: { desc: "While Overclock is active, all RAM recovery effects also restore Health by the same amount.", src: "Intelligence Tier 15 (req. Overclock)" },
+      pk_ps: { desc: "Activating Overclock immediately restores Health equal to 5x your Max RAM.", src: "Intelligence Tier 15 (req. Overclock)" },
+      pk_ram: { desc: "Increases Quickhack damage during Overclock by up to +50% the lower your current Health is.", src: "Intelligence Tier 15 (req. Overclock)" },
+      pk_qa: { desc: "+60% Quickhack upload speed and +1 additional queue slot (3 slots total).", src: "Intelligence Tier 15 (req. Hack Queue)" },
+      pk_ice: { desc: "Reduces RAM cost of Combat Quickhacks against targets under Control or Covert Quickhacks by up to -2 RAM.", src: "Intelligence Tier 15 (req. Proximate Propagation)" },
+      pk_sha: { desc: "Resets enemy trace progress by -100% after performing a Takedown. Prerequisite for Speculation.", src: "Intelligence Tier 15 (req. Embedded Exploit)" },
+      pk_spc: { desc: "Neutralizing an enemy with a Combat Quickhack refunds 25% of its total RAM cost.", src: "Intelligence Tier 15 (req. Shadowrunner)" },
+      pk_syo: { desc: "+7% Quickhack damage for each unique Quickhack and DoT effect currently active on the target.", src: "Intelligence Tier 15 (req. Embedded Exploit)" },
+      pk_drc: { desc: "Refunds 80% of the RAM cost of remaining queued Quickhacks if the target dies before upload completes.", src: "Intelligence Tier 15 (req. Queue Acceleration)" },
+      pk_qm: { desc: "+1 queue slot (4 total). The final Quickhack in a full queue deals +15% damage and locks the queue.", src: "Intelligence Tier 20 (req. Queue Acceleration)" },
+      pk_sp: { desc: "During Overclock, Quickhacks have a 50% chance to automatically spread to a nearby target.", src: "Intelligence Tier 20 (req. Overclock)" },
+      pk_acq: { desc: "Acquisition Specialist (2/2): Reloading Smart Weapons no longer interrupts active target locks.", src: "Intelligence Tier 4 (Right)" },
+      pk_tlt: { desc: "Target Lock Transfer (2/2): Switching between hip-fire, aiming (ADS), or two Smart Weapons preserves target lock.", src: "Intelligence Tier 9 (req. Acquisition Specialist)" },
+      pk_pre: { desc: "Precision Subroutines (2/2): +30% Smart Weapon accuracy and significantly faster target locking.", src: "Intelligence Tier 9 (req. Target Lock Transfer)" },
+      pk_noe: { desc: "Hits on a locked target reset the target lock expiration timer.", src: "Intelligence Tier 9 (req. Target Lock Transfer)" },
+      pk_tp: { desc: "Enables simultaneous multi-target lock while aiming (ADS) and increases maximum target count.", src: "Intelligence Tier 15 (req. Target Lock Transfer)" },
+      pk_rec: { desc: "Every Smart Weapon kill restores +2 RAM (and heals via Sublimation during Overclock).", src: "Intelligence Tier 15 (req. Targeting Prism & Speculation)" },
+      pk_tv: { desc: "+25% projectile velocity and +15% effective target-lock range for Smart Weapons.", src: "Intelligence Tier 15 (req. Targeting Prism)" },
+      pk_ss: { desc: "During Overclock, Smart Weapons gain instant target lock and +25% damage against hacked enemies.", src: "Intelligence Tier 20 (req. Overclock & Targeting Prism)" },
+      pk_atc: { desc: "+10% to all Cyberware stat modifiers and -20% capacity cost for Integumentary System and Skeleton cyberware.", src: "Technical Ability Tier 4 (Center)" },
+      pk_drv: { desc: "Adds an extra stat modifier slot to all installed Cyberware.", src: "Technical Ability Tier 9 (req. All Things Cyber)" },
+      pk_ren: { desc: "+4 Cyberware Capacity for each Attribute at level 9 or higher (up to +20 Capacity).", src: "Technical Ability Tier 9 (req. Driver Update)" },
+      pk_cc: { desc: "Unlocks a 3rd stat modifier option when upgrading Cyberware.", src: "Technical Ability Tier 9 (req. Driver Update)" },
+      pk_chc: { desc: "-5% incoming damage when all Integumentary System and Skeleton Cyberware slots are filled.", src: "Technical Ability Tier 9 (req. Driver Update)" },
+      pk_ltc: { desc: "+10% Cyberware stat modifiers, +40 Armor, and unlocks the 3rd Skeleton Cyberware slot.", src: "Technical Ability Tier 15 (req. Driver Update)" },
+      pk_amb: { desc: "Unlocks the 2nd Hands Cyberware slot.", src: "Technical Ability Tier 15 (req. License to Chrome)" },
+      pk_cyb: { desc: "-15% cooldown for all Cyberware when all available slots are filled.", src: "Technical Ability Tier 15 (req. License to Chrome)" },
+      pk_ext: { desc: "+15% duration for all active Cyberware effects.", src: "Technical Ability Tier 15 (req. License to Chrome)" },
+      pk_edge: { desc: "Exceed Cyberware Capacity by up to +50 points and trigger Fury (+20% damage, +30% Crit Damage) on kills.", src: "Technical Ability Tier 20 (req. License to Chrome)" },
+      pk_glu: { desc: "+5% instant recharge for Health Items and Grenades after every enemy defeated.", src: "Technical Ability Tier 4 (Left)" },
+      pk_hf: { desc: "+1 Health Item charge and +150% recharge rate outside of combat.", src: "Technical Ability Tier 9 (req. Glutton for War)" },
+      pk_bt: { desc: "+100% instant recharge of a Health Item when killing an enemy below 25% Health.", src: "Technical Ability Tier 9 (req. Health Freak)" },
+      pk_rrr: { desc: "Ready, Rested, Reloaded (2/2): +30% reload speed while your Stamina is above 50%.", src: "Reflexes Tier 4 (Left)" },
+      pk_shp: { desc: "+15% weapon handling and +7% Stamina regeneration per hit with SMGs and Assault Rifles.", src: "Reflexes Tier 9 (req. Ready, Rested, Reloaded)" },
+      pk_tvs: { desc: "+20% effective range and accuracy when aiming down sights (ADS).", src: "Reflexes Tier 9 (req. Sharpshooter)" },
+      pk_spl: { desc: "+15% weapon swap speed and -30% bullet spread briefly after swapping weapons.", src: "Reflexes Tier 9 (req. Sharpshooter)" },
+      pk_stc: { desc: "-20% Stamina cost for SMGs/ARs and ramping fire rate during sustained automatic fire.", src: "Reflexes Tier 15 (req. Sharpshooter)" },
+      pk_spr: { desc: "-20% Stamina cost when hip-firing with SMGs and Assault Rifles.", src: "Reflexes Tier 15 (req. Shoot to Chill)" },
+      pk_gun: { desc: "Allows shooting while vaulting/jumping and removes movement accuracy penalties.", src: "Reflexes Tier 15 (req. Shoot to Chill)" },
+      pk_subf: { desc: "Swapping between two SMGs automatically reloads the holstered SMG and grants +22% fire rate.", src: "Reflexes Tier 20 (req. Shoot to Chill)" },
+      pk_slp: { desc: "Enemies have a harder time hitting you the faster you move. Root node for Dash & Muscle Memory.", src: "Reflexes Tier 4 (Center)" },
+      pk_mm: { desc: "Allows reloading while sprinting, sliding, and vaulting.", src: "Reflexes Tier 4 (req. Slippery)" },
+      pk_dsh: { desc: "Replaces Dodge with a fast horizontal Dash (-20% Stamina cost at Rank 2).", src: "Reflexes Tier 9 (req. Slippery)" },
+      pk_stg: { desc: "Allows continuous firing while dashing.", src: "Reflexes Tier 9 (req. Dash)" },
+      pk_ad: { desc: "Unlocks dashing in mid-air.", src: "Reflexes Tier 15 (req. Dash)" },
+      pk_tw: { desc: "Air Dashes cost no Stamina and restore +25 Stamina per Air Dash or Double Jump.", src: "Reflexes Tier 20 (req. Air Dash)" },
+      pk_pk: { desc: "Unlocks slow Health regeneration during active combat.", src: "Body Tier 4 (Center)" },
+      pk_cbk: { desc: "+1% Health regeneration rate for each 1% of missing Health.", src: "Body Tier 4 (req. Painkiller)" },
+      pk_aoo: { desc: "+10% Health regeneration rate for each enemy nearby.", src: "Body Tier 4 (req. Painkiller)" },
+      pk_spj: { desc: "+60% Health regeneration rate while sprinting.", src: "Body Tier 4 (req. Painkiller)" },
+      pk_drp: { desc: "+100% Mitigation Chance for 2 seconds after using a Health Item (including Blood Pump).", src: "Body Tier 9 (req. Painkiller)" },
+      pk_adr: { desc: "Using Health Items grants a +35% Max-HP Adrenaline shield (absorbs damage & Overclock costs).", src: "Body Tier 15 (req. Dorph-Head)" },
+      pk_jug: { desc: "While Adrenaline Rush is active: +20% movement speed and +10% all damage.", src: "Body Tier 15 (req. Adrenaline Rush)" },
+      pk_clm: { desc: "Delays Adrenaline shield decay by 3 seconds.", src: "Body Tier 15 (req. Adrenaline Rush)" },
+      pk_fel: { desc: "+15% crouch movement speed and +15% Mitigation Chance while crouching.", src: "Cool Tier 4 (Center)" },
+      pk_enc: { desc: "Reduces enemy Netrunner trace speed by -30%.", src: "Intelligence Tier 4 (req. Eye in the Sky)" },
+      pk_subo: { desc: "+100% duration for Control Quickhacks against enemies at full Health.", src: "Intelligence Tier 4 (req. Eye in the Sky)" },
+      pk_cah: { desc: "Allows counter-hacking an enemy Netrunner through walls at -1 RAM cost.", src: "Intelligence Tier 9 (req. Hack Queue)" },
+      pk_cpy: { desc: "Hacking an enemy Netrunner spreads the Quickhack to all connected enemies.", src: "Intelligence Tier 9 (req. Counter-A-Hack)" },
+      pk_siph: { desc: "Monowire hits restore +0.5 RAM (+1 RAM against hacked targets).", src: "Intelligence Tier 15 (req. Targeting Prism)" },
+      pk_qpr: { desc: "+50% upload speed for the first Quickhack in a queue.", src: "Intelligence Tier 15 (req. Queue Acceleration)" },
+      pk_flw: { desc: "Unlocks a Monowire Finisher (restores +15% HP and +5 RAM).", src: "Intelligence Tier 15 (req. Siphon)" },
+      pk_lkd: { desc: "+25% more crafting components when looting.", src: "Technical Ability Tier 4 (req. All Things Cyber)" },
+      pk_bdf: { desc: "Unlocks the exclusive Cellular Adapter (PL) Integumentary System cyberware.", src: "Technical Ability Tier 15 (req. License to Chrome)" },
+      pk_cih: { desc: "+50% Grenade recharge speed when no charge is full.", src: "Technical Ability Tier 4 (req. Glutton for War)" },
+      pk_fmd: { desc: "+15% faster Health Item usage speed in combat.", src: "Technical Ability Tier 4 (req. Glutton for War)" },
+      pk_dsr: { desc: "+1 max Grenade charge and +150% recharge rate outside of combat.", src: "Technical Ability Tier 9 (req. Health Freak)" },
+      pk_pyr: { desc: "Explosions grant stacks (max 5) for +8% movement speed and +10% explosion damage per stack.", src: "Technical Ability Tier 15 (req. Health Freak)" },
+      pk_btc: { desc: "At 5 Pyromania stacks, consumes all stacks to immediately restore +1 Grenade charge.", src: "Technical Ability Tier 15 (req. Pyromania)" },
+      pk_hsd: { desc: "+10% Mitigation Chance per active Pyromania stack.", src: "Technical Ability Tier 15 (req. Pyromania)" },
+      pk_ffr: { desc: "-50% self-damage taken from your own explosions.", src: "Technical Ability Tier 15 (req. Pyromania)" },
+      pk_fsl: { desc: "Flash, Smoke, and Recon Grenades recharge twice as fast.", src: "Technical Ability Tier 15 (req. Pyromania)" },
+      pk_ttb: { desc: "Activating Overclock, Sandevistan, or Berserk charges an EMP blast (-50% incoming damage while charging).", src: "Technical Ability Tier 20 (req. Pyromania & License to Chrome)" },
+      pk_tgr: { desc: "Tech Weapons hold full charge +50% longer without firing automatically.", src: "Technical Ability Tier 4 (Right)" },
+      pk_blt: { desc: "Releasing just before full charge fires a Bolt shot (+30% damage, -50% armor penalty).", src: "Technical Ability Tier 9 (req. Transmigration)" },
+      pk_icp: { desc: "Fully charged Tech Weapons no longer fire automatically.", src: "Technical Ability Tier 9 (req. Bolt)" },
+      pk_iclk: { desc: "Significantly widens the timing window for firing Bolt shots.", src: "Technical Ability Tier 9 (req. Bolt)" },
+      pk_lst: { desc: "+10% Tech Weapon charge speed after each Bolt shot (stacks up to 3x).", src: "Technical Ability Tier 15 (req. Bolt)" },
+      pk_shv: { desc: "Bolt shots completely ignore enemy Armor.", src: "Technical Ability Tier 15 (req. Lightning Storm)" },
+      pk_chl: { desc: "Bolt shots transform into Chain Lightning that arcs to up to 3 nearby enemies.", src: "Technical Ability Tier 20 (req. Lightning Storm)" },
+      pk_mom: { desc: "-25% recoil while aiming down sights (ADS) with Assault Rifles and SMGs.", src: "Reflexes Tier 9 (req. Sharpshooter)" },
+      pk_pmp: { desc: "+7% Crit Chance and Crit Damage for each consecutive hit (stacks up to 5x).", src: "Reflexes Tier 15 (req. Shoot to Chill)" },
+      pk_slts: { desc: "Every 7th consecutive hit on the same target with an Assault Rifle deals +100% bonus damage.", src: "Reflexes Tier 20 (req. Shoot to Chill)" },
+      pk_mtk: { desc: "Allows shooting while sprinting, sliding, and vaulting.", src: "Reflexes Tier 4 (req. Slippery)" },
+      pk_psl: { desc: "+50% slide distance.", src: "Reflexes Tier 4 (req. Slippery)" },
+      pk_pkr: { desc: "+25% climbing and vaulting speed.", src: "Reflexes Tier 4 (req. Slippery)" },
+      pk_ctt: { desc: "+100% Mitigation Chance while dashing.", src: "Reflexes Tier 9 (req. Dash)" },
+      pk_mdd: { desc: "+100% Dash range when dashing directly toward an enemy.", src: "Reflexes Tier 9 (req. Dash)" },
+      pk_mst: { desc: "Neutralizing an enemy during or shortly after a Dash restores +40% Stamina.", src: "Reflexes Tier 9 (req. Dash)" },
+      pk_aac: { desc: "Improves air control and maneuverability after jumps and Air Dashes.", src: "Reflexes Tier 15 (req. Air Dash)" },
+      pk_aed: { desc: "+30% Mitigation Strength while airborne.", src: "Reflexes Tier 15 (req. Air Dash)" },
+      pk_las: { desc: "Rank 1: -15% Stamina cost for Blade attacks. Rank 2: Allows deflecting bullets with Blades.", src: "Reflexes Tier 4 (Right)" },
+      pk_bdr: { desc: "Deflected bullets are reflected directly back at enemies when you have sufficient Stamina.", src: "Reflexes Tier 9 (req. Lead and Steel)" },
+      pk_btr: { desc: "Bullet deflection costs no Stamina while Time Dilation (e.g. Sandevistan) is active.", src: "Reflexes Tier 9 (req. Bullet Deflect)" },
+      pk_ftc: { desc: "Strong Blade attacks automatically leap toward the target (damage scales with distance).", src: "Reflexes Tier 15 (req. Lead and Steel)" },
+      pk_gtd: { desc: "+100% leap range for Flash and Thunderclap.", src: "Reflexes Tier 15 (req. Flash and Thunderclap)" },
+      pk_fos: { desc: "+25% Blade attack speed after a Dash or enemy neutralization.", src: "Reflexes Tier 15 (req. Flash and Thunderclap)" },
+      pk_opp: { desc: "Enemies affected by status effects (Bleeding, Stun, Blind) become vulnerable to Finishers much earlier.", src: "Reflexes Tier 15 (req. Flash and Thunderclap)" },
+      pk_fbm: { desc: "Unlocks a Blade Finisher (restores +25% Health).", src: "Reflexes Tier 15 (req. Flash and Thunderclap)" },
+      pk_slh: { desc: "All Blade attacks apply Bleeding; dismembering an enemy immediately restores +25 Stamina.", src: "Reflexes Tier 20 (req. Flash and Thunderclap)" },
+      pk_frd: { desc: "+50% vehicle collision damage to enemies; take no self-damage from collisions.", src: "Body Tier 4 (Center)" },
+      pk_ufc: { desc: "Immunity to knockdown, stun, and slow effects during Adrenaline Rush.", src: "Body Tier 15 (req. Adrenaline Rush)" },
+      pk_ptg: { desc: "During Adrenaline Rush: +20% instant Health Item recharge per enemy defeated.", src: "Body Tier 20 (req. Adrenaline Rush)" },
+      pk_ddd: { desc: "-15% recoil and up to +25% fire rate at low Stamina for Shotguns, LMGs, and HMGs.", src: "Body Tier 4 (Left)" },
+      pk_laf: { desc: "Removes the movement speed penalty when carrying heavy weapons (LMGs, HMGs, Shotguns).", src: "Body Tier 4 (req. Die! Die! Die!)" },
+      pk_bbl: { desc: "-25% bullet spread while firing on the move.", src: "Body Tier 4 (req. Die! Die! Die!)" },
+      pk_dsm: { desc: "+15% Mitigation Chance and +5% Mitigation Strength below 33% Stamina.", src: "Body Tier 9 (req. Die! Die! Die!)" },
+      pk_spo: { desc: "+10% close-range damage and up to 20% chance to instantly Obliterate weakened enemies.", src: "Body Tier 15 (req. Die! Die! Die!)" },
+      pk_skc: { desc: "Increases Quick Melee damage by up to +200% at low Stamina.", src: "Body Tier 15 (req. Spontaneous Obliteration)" },
+      pk_cqc: { desc: "+10% increased Obliterate chance at close range.", src: "Body Tier 15 (req. Spontaneous Obliteration)" },
+      pk_rob: { desc: "+20% reload speed for 8 seconds after dismembering an enemy.", src: "Body Tier 15 (req. Spontaneous Obliteration)" },
+      pk_drd: { desc: "-15% enemy Armor on ranged hits (spreads upon dismemberment).", src: "Body Tier 15 (req. Spontaneous Obliteration)" },
+      pk_bll: { desc: "Grants +50 Adrenaline when dismembering a nearby enemy during Adrenaline Rush.", src: "Body Tier 15 (req. Spontaneous Obliteration)" },
+      pk_rat: { desc: "+100% damage for your next melee attack after a Shotgun shot, and vice versa.", src: "Body Tier 20 (req. Spontaneous Obliteration)" },
+      pk_ons: { desc: "Immediately refills +20% of your magazine after every LMG kill.", src: "Body Tier 20 (req. Spontaneous Obliteration)" },
+      pk_wkb: { desc: "-15% Stamina cost for Blunt weapons; allows barreling over enemies while blocking and sprinting.", src: "Body Tier 9 (Right)" },
+      pk_kab: { desc: "Blocking an attack grants +10% Stamina and +30% Blunt weapon damage for 5 seconds.", src: "Body Tier 9 (req. Wrecking Ball)" },
+      pk_bth: { desc: "Strong attacks with Blunt weapons reduce enemy Armor by -40% for 7 seconds.", src: "Body Tier 9 (req. Wrecking Ball)" },
+      pk_fsw: { desc: "Reduces incoming ranged damage while blocking with Blunt weapons by -40%.", src: "Body Tier 9 (req. Wrecking Ball)" },
+      pk_clb: { desc: "+100% knockdown chance on defensive attacks and +100% stun chance on counters.", src: "Body Tier 9 (req. Wrecking Ball)" },
+      pk_quk: { desc: "+20% Blunt weapon attack speed and unlocks the Quake ground slam (usable in mid-air).", src: "Body Tier 15 (req. Wrecking Ball)" },
+      pk_afs: { desc: "+30 Stamina for each enemy hit by Quake.", src: "Body Tier 15 (req. Quake)" },
+      pk_epc: { desc: "Damage and radius of mid-air Quake scale with fall speed and height.", src: "Body Tier 15 (req. Quake)" },
+      pk_rpe: { desc: "+15% Health for each enemy hit by Quake.", src: "Body Tier 15 (req. Aftershock)" },
+      pk_fss: { desc: "Unlocks a Blunt weapon Finisher (restores 20% HP or hurls the enemy into others).", src: "Body Tier 20 (req. Quake)" },
+      pk_smt: { desc: "+20% Mitigation Chance while crouching and stationary.", src: "Cool Tier 4 (req. Feline Footwork)" },
+      pk_bsp: { desc: "The higher your Mitigation Chance while sneaking, the slower enemies detect you.", src: "Cool Tier 4 (req. Feline Footwork)" },
+      pk_unx: { desc: "+20% Mitigation Chance when aiming from cover.", src: "Cool Tier 4 (req. Feline Footwork)" },
+      pk_kin: { desc: "+25% damage with Knives, Axes, and silenced weapons out of combat.", src: "Cool Tier 4 (Center)" },
+      pk_qga: { desc: "+10% movement speed after an undetected neutralization (stacks up to 2x).", src: "Cool Tier 4 (req. Killer Instinct)" },
+      pk_gag: { desc: "Landing a hit shortly after detection delays alerting nearby enemies.", src: "Cool Tier 4 (req. Killer Instinct)" },
+      pk_nin: { desc: "+15% stealth movement speed, +15% Mitigation, and unlocks silent crouch-sprinting.", src: "Cool Tier 15 (req. Feline Footwork)" },
+      pk_crd: { desc: "Undetected kills or kills during Optical Camo grant +15% HP, +15% Stamina, and +10% speed.", src: "Cool Tier 15 (req. Ninjutsu)" },
+      pk_vac: { desc: "Automatically activates Optical Camo when crouch-sprinting or sliding.", src: "Cool Tier 15 (req. Creeping Death)" },
+      pk_shs: { desc: "-75% Stamina cost for crouch-sprinting in combat.", src: "Cool Tier 15 (req. Ninjutsu)" },
+      pk_srp: { desc: "+30% Mitigation Chance while crouch-sprinting.", src: "Cool Tier 15 (req. Ninjutsu)" },
+      pk_rwr: { desc: "Allows Sandevistan/Kerenzikov while driving plus +25% weapon damage while drifting or airborne.", src: "Cool Tier 4 (Left)" },
+      pk_foc: { desc: "+10% headshot damage and unlocks Focus mode (no Stamina cost when aiming at full Stamina).", src: "Cool Tier 9 (Left)" },
+      pk_rar: { desc: "+10% reload speed on your next reload after a kill while aiming (stacks up to 2x).", src: "Cool Tier 9 (req. Focus)" },
+      pk_nsw: { desc: "-50% Stamina drain at the end of Focus for each enemy defeated during Focus.", src: "Cool Tier 9 (req. Focus)" },
+      pk_pul: { desc: "Makes shooting grenades out of the air easier during Focus and boosts their explosion.", src: "Cool Tier 9 (req. Focus)" },
+      pk_hth: { desc: "Ranged kills during Focus immediately reset its duration.", src: "Cool Tier 9 (req. Focus)" },
+      pk_dbr: { desc: "Slows time by 25% while Focus is active.", src: "Cool Tier 9 (req. Head to Head)" },
+      pk_ded: { desc: "Active above 85% Stamina: +20% headshot/weakspot damage and zero bullet spread.", src: "Cool Tier 15 (req. Focus)" },
+      pk_hnn: { desc: "During Deadeye: +35% reload speed and 50% slow-mo while reloading after a headshot kill.", src: "Cool Tier 15 (req. Deadeye)" },
+      pk_crp: { desc: "+30% Stamina after every headshot or weakspot kill.", src: "Cool Tier 15 (req. Deadeye)" },
+      pk_lsh: { desc: "During Deadeye, shots deal 100% damage at any distance with zero range falloff.", src: "Cool Tier 15 (req. Deadeye)" },
+      pk_qdr: { desc: "+30% weapon swap speed and +30% Stamina when swapping to Pistols, Revolvers, or Snipers.", src: "Cool Tier 15 (req. Deadeye)" },
+      pk_nts: { desc: "Nerves of Tungsten-Steel: Guaranteed Crits on heads/weakspots during Deadeye (+25% distance bonus).", src: "Cool Tier 20 (req. Deadeye)" },
+      pk_rng: { desc: "Hip-firing costs no Stamina; +25% movement speed during Focus.", src: "Cool Tier 20 (req. Deadeye)" },
+      pk_dtr: { desc: "Rank 1: Unlocks dual-wielding for Power Pistols & Revolvers (-37.5% damage per gun, -15% recoil). Rank 2: Melee key triggers Heywood Hurricane (1s rapid fire with ammo refund).", src: "Cool Tier 9 (Patch 2.5 Dual-Wield Branch)" },
+      pk_kec: { desc: "Restores Stamina after every kill while dual-wielding (+bonus per Triple Tequila stack).", src: "Cool Tier 9 (req. Double Trouble)" },
+      pk_ttq: { desc: "Dual-wield kills grant +10% Mitigation Chance (max 3 stacks). Heywood Hurricane consumes stacks for +15% damage per stack.", src: "Cool Tier 9 (req. Double Trouble)" },
+      pk_sol: { desc: "+50% fire rate for Heywood Hurricane and +1s duration at 3 Triple Tequila stacks.", src: "Cool Tier 9 (req. Triple Tequila)" },
+      pk_trh: { desc: "-25% Stamina cost for hip-fire and -20% recoil/spread when aiming while dual-wielding.", src: "Cool Tier 9 (req. Double Trouble)" },
+      pk_scs: { desc: "Rank 1: -15% recovery time for Thrown Weapons. Rank 2: Crits and headshots poison targets for 5 seconds.", src: "Cool Tier 9 (Right)" },
+      pk_ntx: { desc: "Poison from Scorpion Sting also blinds enemies and prevents sprinting.", src: "Cool Tier 9 (req. Scorpion Sting)" },
+      pk_par: { desc: "+15 Health on critical hits and headshots with Thrown Weapons.", src: "Cool Tier 9 (req. Scorpion Sting)" },
+      pk_cor: { desc: "Allows poisoning Mechs, Robots, Drones, and Turrets.", src: "Cool Tier 9 (req. Scorpion Sting)" },
+      pk_ata: { desc: "Accelerated Toxin Absorption: Thrown Weapons and strong attacks trigger instant high poison damage on poisoned targets.", src: "Cool Tier 9 (req. Scorpion Sting)" },
+      pk_jug_c: { desc: "Headshot, Crit, or Poison kills with Thrown Weapons immediately reset cooldown of all Thrown Weapons.", src: "Cool Tier 15 (req. Scorpion Sting)" },
+      pk_soh: { desc: "+20% Crit Damage for 8 seconds after each Juggler reset (stacks up to 5x).", src: "Cool Tier 15 (req. Juggler)" },
+      pk_pif: { desc: "+200% damage for your next throw after picking up a thrown weapon.", src: "Cool Tier 15 (req. Juggler)" },
+      pk_aom: { desc: "Unlocks a Thrown Weapon Finisher (restores +25% HP and triggers Juggler).", src: "Cool Tier 15 (req. Juggler)" },
+      pk_pnc: { desc: "Increases Finisher range for Act of Mercy against enemies with an embedded thrown weapon.", src: "Cool Tier 15 (req. Finisher: Act of Mercy)" },
+      pk_sos: { desc: "Guaranteed Crit hits with Thrown Weapons while crouch-sprinting, sliding, or dashing.", src: "Cool Tier 20 (req. Ninjutsu & Pay It Forward)" },
+
+      // === CYBERWARE (99) ===
+      cw_os: { desc: "Grants Smart Weapons +60% bonus electrical damage during Overclock and speeds up target locking.", src: "Starter Cyberdeck / Any Ripperdoc" },
+      cw_rip: { desc: "+40% Quickhack damage after Control Quickhacks and +8 Max RAM.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_ru: { desc: "Increases Max RAM and RAM recovery rate.", src: "Any Ripperdoc (Lv. 1+)" },
+      cw_ex: { desc: "Significantly increases Max RAM and speeds up Quickhack uploads.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_bio: { desc: "Enables critical hits with Quickhacks (up to 35% Crit Chance).", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_cox: { desc: "100% Crit Chance for all Quickhacks (at -4 Max RAM).", src: "Dogtown Ripperdocs (Phantom Liberty, Lv. 40+)" },
+      cw_ora: { desc: "Automatically highlights enemies, cameras, and explosives through walls.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_coc: { desc: "Grants +35% Crit Chance for all weapons.", src: "Dogtown Ripperdocs (Phantom Liberty, Lv. 40+)" },
+      cw_sl: { desc: "Enables Smart Weapon tracking, +2 Max RAM, and +15% Crit Damage.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_tat: { desc: "Free Smart Link with zero Cyberware Capacity cost from Wakako's quest 'The Gig'.", src: "Reward: Wakako Okada Gig 'The Gig'" },
+      cw_mg: { desc: "The first shot after reloading triggers an EMP shockwave.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_bm: { desc: "Automatically triggers Blood Pump whenever your Health drops below 50%.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_bp: { desc: "Instant heal + regen over time; activates Adrenaline Rush.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_hk: { desc: "Immediately restores Health upon defeating an enemy.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_sh: { desc: "Revives you once in combat at 0 HP with 100% Health.", src: "Any Ripperdoc (Lv. 30 / SC 40)" },
+      cw_kz: { desc: "Slows time when aiming while dashing or sliding.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_nf: { desc: "Significantly increases Mitigation Chance and Mitigation Strength.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_rt_n: { desc: "Automatically slows time when your Health drops below 25%.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_bj: { desc: "Low-cost Armor boost for the Skeleton slot.", src: "Any Ripperdoc (Lv. 1+)" },
+      cw_ub: { desc: "Grants bonus Armor and Mitigation after using a Health Item.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_es: { desc: "High Armor and +13% Max Health.", src: "Any Ripperdoc (Lv. 30 / SC 40)" },
+      cw_pb: { desc: "Increases your total Armor by +13%.", src: "Any Ripperdoc (Lv. 30 / SC 40)" },
+      cw_sa: { desc: "Early-game plating with minimal capacity cost.", src: "Any Ripperdoc (Lv. 1+)" },
+      cw_oc: { desc: "Temporary invisibility; triggers instant combat reset with Emergency Cloaking.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_pe: { desc: "Reduces all incoming damage by -7%.", src: "Any Ripperdoc (Lv. 30 / SC 40)" },
+      cw_ch: { desc: "Massive Armor +200% Health regeneration.", src: "Dogtown Ripperdocs (Phantom Liberty, Lv. 40+)" },
+      cw_rt: { desc: "Unlocks Double Jump.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_mw: { desc: "Restores RAM per hit and uploads Control Quickhacks via Jailbreak.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_arasaka: { desc: "Reduces RAM cost for Covert Quickhacks and slows enemy trace after Takedowns.", src: "Any Ripperdoc (Lv. 1+)" },
+      cw_biotech: { desc: "Increases DoT damage from Quickhacks and boosts Monowire attacks against hacked enemies.", src: "Any Ripperdoc (Lv. 1+)" },
+      cw_netwatch: { desc: "+30% Quickhack damage through cameras, -50% device hack RAM cost, and increased spread radius.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_raven: { desc: "+40% Quickhack spread distance and instant Contagion spread on upload.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_canto: { desc: "Iconic Cyberdeck (4 slots) with integrated Blackwall Gateway Quickhack.", src: "Phantom Liberty Quest 'Somewhat Damaged' (Cynosure Schematic)" },
+      cw_sandy_dyn: { desc: "Slows time by 30% (activatable mid-air) and grants +20% headshot damage.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_sandy_war: { desc: "Slows time by 50% and grants +15% Crit Chance.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_sandy_qnt: { desc: "Slows time by 20% and grants +15% Crit Chance plus +20% Mitigation Chance.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_sandy_fal: { desc: "Slows time by 70%, grants +15% Crit Chance/Damage, and restores Health on kills.", src: "Any Ripperdoc (Lv. 30 / SC 40)" },
+      cw_sandy_apo: { desc: "Slows time by 85%, +20% headshot/Crit damage, and extends duration by +10% per kill.", src: "Any Ripperdoc (Lv. 40 / SC 40)" },
+      cw_ber_bio: { desc: "Grants melee invulnerability, +25% attack speed, and +20% Crit Damage.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_ber_zet: { desc: "Grants melee invulnerability, -20% Stamina cost, and triggers shockwaves on jump attacks.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_ber_moo: { desc: "Grants melee invulnerability and increases melee damage and damage reduction by +30%.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_ber_mil: { desc: "Melee invulnerability, +30% attack speed, and up to +100% Crit Damage at low Health.", src: "Any Ripperdoc (Lv. 30 / SC 40)" },
+      cw_ccmp: { desc: "Replaces active OS abilities and increases max Cyberware Capacity by +70.", src: "Dogtown Ripperdocs (Phantom Liberty)" },
+      cw_cam: { desc: "Immediately restores 23% Max RAM whenever your RAM drops below 20%.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_mem: { desc: "Immediately restores +1.25 RAM after every enemy defeated.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_mec: { desc: "+40% damage against Drones, Robots, Mechs, and automated Turrets.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_self: { desc: "Automatically blocks incoming enemy Quickhacks (short cooldown).", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_kerb: { desc: "-25% Stamina cost and +15% headshot damage while Kerenzikov is active.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_newt: { desc: "Reduces all Cyberware cooldowns by -1.85% after each enemy defeated.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_axl: { desc: "Iconic: Reduces all Cyberware cooldowns by -7.5% after every neutralization.", src: "Any Ripperdoc (Lv. 30 / SC 40) / Regina Jones Reward" },
+      cw_qtun: { desc: "Iconic: Immediately resets cooldowns of other Cyberware (including Sandevistan & Overclock).", src: "Phantom Liberty Quest 'Killing Moon' (Songbird Path)" },
+      cw_clair: { desc: "Automatically highlights enemies while scanning and aiming.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_doom: { desc: "Highlights explosives, mines, and explosive canisters in the area.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_sent: { desc: "Highlights security cameras and turrets through walls.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_stalk: { desc: "Highlights enemies behind cover whenever you aim with a Tech Weapon.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_behav: { desc: "Behavioral Imprint-synced Faceplate: Immediately clears your NCPD wanted level out of combat.", src: "Phantom Liberty Main Story (Dogtown)" },
+      cw_bal: { desc: "Increases ricochet chance and ricochet damage for Power Weapons plus dual-wield accuracy.", src: "Viktor Vektor / Any Ripperdoc" },
+      cw_handle: { desc: "+23% Crit Chance for 6 seconds after throwing or equipping a Thrown Weapon.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_shock: { desc: "Reduces recoil of all firearms by -24%.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_imm: { desc: "Iconic: -35% recoil, -25% spread, and automatic bullet ricochets without manual aiming.", src: "Any Ripperdoc (Lv. 30 / SC 40)" },
+      cw_adr_t: { desc: "+30% movement speed upon entering combat.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_mic_p: { desc: "+25% attack speed with all melee weapons (Blades, Blunt, Arm Cyberware).", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_thr: { desc: "+39% movement speed whenever your Health drops below 25%.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_bld_c: { desc: "+20% Poison damage; hits on poisoned enemies trigger acid explosions.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_clutch: { desc: "Reduces Stamina cost when firing weapons by -20%.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_feed: { desc: "Restores +3.5% Health on every hit with fully charged Tech Weapons.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_iso: { desc: "Iconic: Reduces all Stamina costs for attacks by -20%.", src: "Any Ripperdoc (Lv. 30 / SC 40)" },
+      cw_elect: { desc: "Iconic: Triggers an EMP shockwave whenever Sandevistan, Berserk, or Overclock ends.", src: "Dogtown Ripperdocs (Phantom Liberty)" },
+      cw_adr_c: { desc: "+30% movement speed for 9 seconds at the start of combat.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_syn: { desc: "Slows time by 50% for 4.5s when enemies nearly detect you while sneaking.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_tyr: { desc: "+35% headshot and weakspot damage for 4.5s at the start of combat.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_stab: { desc: "+20% Crit Chance with Blades and Thrown Weapons.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_atomb: { desc: "Increases movement speed proportional to enemy detection level.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_deep: { desc: "Iconic Deep-Field Visual Interface: Up to +100% Crit Damage scaling with distance to target.", src: "Any Ripperdoc (Lv. 30 / SC 40)" },
+      cw_rev: { desc: "Iconic: Slows time by 60% whenever your Health drops below 25%.", src: "Dogtown Ripperdocs (Phantom Liberty)" },
+      cw_dense: { desc: "+27% melee damage (+20% melee Stamina cost).", src: "Any Ripperdoc (Lv. 1+)" },
+      cw_feen: { desc: "+250% RAM recovery rate when available RAM drops below 7.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_kin: { desc: "+16% Mitigation Chance while your Stamina is above 85%.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_ram_r: { desc: "Restores RAM equal to 0.28% of incoming damage taken.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_scar: { desc: "+130 Armor while crouching.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_spr_j: { desc: "+19% Mitigation Strength (reduces incoming damage when Mitigation triggers).", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_tit: { desc: "Increases your maximum carrying capacity by +64%.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_rara: { desc: "Iconic: Increases your total Armor by +40%.", src: "Dogtown Ripperdocs (Phantom Liberty)" },
+      cw_cog: { desc: "+240% Armor from this implant when available RAM is below 10.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_nano: { desc: "15% chance to completely block incoming projectiles while dashing.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_prox: { desc: "Up to +20% damage reduction the closer you are to attacking enemies.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_coun: { desc: "+50% Mitigation Chance for 4s after losing at least 10% HP in a short time.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_def: { desc: "+90% Mitigation Chance for 4s immediately after Kerenzikov ends.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_shoc: { desc: "10% chance when taking damage to unleash a strong EMP shockwave around you.", src: "Any Ripperdoc (Lv. 20 / SC 20)" },
+      cw_cell: { desc: "Requires Built Different perk: +100% explosion resistance, +25% Tech Weapon damage & +20% Health Item recharge.", src: "Dogtown Ripperdocs (req. Built Different)" },
+      cw_cara: { desc: "Iconic: Increases Armor by up to +37% against attacks from the side or rear.", src: "Dogtown Ripperdocs (Phantom Liberty)" },
+      cw_fort: { desc: "Enables charged high jumps and grants bonus Armor.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_lynx: { desc: "-50% movement noise, +12% crouch speed, and -20% fall damage.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_leroy: { desc: "Iconic: Increases overall movement speed by +20%.", src: "Dogtown Ripperdocs (Phantom Liberty)" },
+      cw_jen: { desc: "Iconic: +30% sprint speed at the start of a sprint.", src: "Dogtown Ripperdocs (Phantom Liberty)" },
+      cw_gor: { desc: "Heavy blunt melee arms; grant up to +6 bonus to Body attribute checks.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_man: { desc: "Blade arms; scale with Reflexes Blade perks and Jailbreak leap attacks.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_pls: { desc: "Arm rocket launcher; scales with Technical Ability explosion perks (Pyromania) and Jailbreak salvos.", src: "Any Ripperdoc (Lv. 10+)" },
+      cw_max_m: { desc: "Iconic Mantis Blades with increased blade and dismemberment damage.", src: "Melissa Rory (Jinguji Cyberpsycho Encounter) / Phantom Liberty" },
+
+      // === QUICKHACKS (17) ===
+      qh_cm: { desc: "Cyberware Malfunction: Stacks up to 3x for increased Quickhack damage and disabling enemy cyberware.", src: "Netrunner Vendors / Access Points" },
+      qh_sc: { desc: "Fast EMP damage; benefits from +60% Embedded Exploit and stuns Drones/Mechs.", src: "Netrunner Vendors / Access Points" },
+      qh_con: { desc: "Spreading Poison DoT. At Tier 4+, thermal hits detonate toxic clouds for instant explosions.", src: "Netrunner Vendors / Access Points" },
+      qh_ovh: { desc: "Thermal DoT that melts enemy Armor and detonates Contagion clouds.", src: "Netrunner Vendors / Access Points" },
+      qh_sb: { desc: "Finisher scaling with RAM spent; extends Overclock duration by +5 seconds on kills.", src: "Access Points / Netrunner Vendors" },
+      qh_mw: { desc: "At Tier 4, placing Memory Wipe first in a queue completely prevents subsequent Combat hacks from triggering trace.", src: "Netrunner Vendors / Access Points (Tier 4 optimal)" },
+      qh_ro: { desc: "Blinds enemies, triggers +60% Embedded Exploit, and increases weakspot damage.", src: "Netrunner Vendors / Access Points" },
+      qh_png: { desc: "Highlights all connected enemies and devices through walls.", src: "Starter Quickhack / Netrunner Vendors" },
+      qh_wg: { desc: "Jams enemy weapons, causes explosions at higher tiers, and grants +6% Crit Chance against affected targets.", src: "Netrunner Vendors / Access Points" },
+      qh_crm: { desc: "Immobilizes enemies in place, prevents dodging/sprinting, and increases melee Finisher vulnerability.", src: "Netrunner Vendors / Access Points" },
+      qh_ss: { desc: "Cuts the target off from the enemy network, preventing alerts and silencing combat sounds.", src: "Netrunner Vendors / Access Points" },
+      qh_bait: { desc: "Quietly lures a single enemy toward your position or behind cover.", src: "Netrunner Vendors / Access Points" },
+      qh_req: { desc: "Calls nearby enemies to gather at the target's position — ideal for AoE hacks or grenades.", src: "Netrunner Vendors / Access Points" },
+      qh_cyp: { desc: "Induces Cyberpsychosis in the target, causing them to attack their own allies.", src: "Netrunner Vendors / Access Points (high RAM cost)" },
+      qh_sui: { desc: "Forces the target to immediately neutralize themselves (RAM cost drops after melee Finishers).", src: "Netrunner Vendors / Access Points" },
+      qh_det: { desc: "Immediately detonates the grenade carried in the enemy's inventory.", src: "Netrunner Vendors / Access Points" },
+      qh_sys: { desc: "Silently knocks out the target with zero trace (RAM cost reduced by trace reduction).", src: "Netrunner Vendors / Access Points" },
+
+      // === WEAPONS (51) ===
+      wpn_ying: { desc: "Electrical Smart SMG with high fire rate and EMP blasts (+60% shock during Paraline Overclock).", src: "Crafting Spec: Organized Crime in Wellsprings (Heywood)" },
+      wpn_shg: { desc: "Explosive thermal rounds detonate Contagion clouds. Ideal second SMG for Submachine Fun.", src: "Arasaka Industrial Park (Santo Domingo — Container #667)" },
+      wpn_her: { desc: "Corrosive acid rounds create acid pools on kills and chain with Contagion.", src: "Phantom Liberty Gig 'Roads to Redemption' (Stadium Armory)" },
+      wpn_piz: { desc: "Silenced Iconic Smart SMG with ramping fire rate.", src: "Phantom Liberty Gig 'Spy in the Jungle' (Dogtown)" },
+      wpn_skip: { desc: "Iconic Smart Pistol with built-in AI; automatically scales with character level.", src: "Side Job 'Machine Gun' (Vista del Rey, Heywood)" },
+      wpn_genj: { desc: "Electrical Smart Pistol firing 4-round bursts and locking onto up to 6 targets simultaneously.", src: "Arasaka Estate (North Oak) / Parade Mission" },
+      wpn_div: { desc: "Smart Assault Rifle with 5-target lock, chemical damage, and poison cloud explosions.", src: "Side Job 'Stadium Love' (6th Street, Rancho Coronado)" },
+      wpn_ash: { desc: "Single-shot Smart Sniper Rifle with extremely high single-target precision.", src: "Weapon Vendors / Crafting Spec" },
+      wpn_bxc: { desc: "Fires homing micro-rockets with massive explosive damage.", src: "Crafting Spec in Adam Smasher's Secret Room (Ebunike)" },
+      wpn_ogou: { desc: "Iconic Dogtown Smart Pistol; fires explosive shards with high dismemberment chance.", src: "Phantom Liberty Gig 'Treating Symptoms' (Dogtown)" },
+      wpn_crim: { desc: "Iconic Smart Pistol; limb hits permanently cripple enemies.", src: "Phantom Liberty Gig 'Heaviest of Hearts' (Dogtown)" },
+      wpn_kapx: { desc: "Moddable Iconic Smart Pistol with two open weapon mod slots.", src: "Dogtown (Crimson Harvest Container / Terra Cognita)" },
+      wpn_mal: { desc: "Johnny Silverhand's pistol; pierces cover while aiming and unleashes flames in melee.", src: "Side Job 'Chippin' In' (Ebunike Docks)" },
+      wpn_hmaj: { desc: "Silenced Iconic Pistol; guarantees headshot Crits while Optical Camo is active.", src: "Phantom Liberty Main Quest 'Get It Together'" },
+      wpn_prid: { desc: "Rogue's Iconic Pistol with massive Crit and headshot multipliers at high Health.", src: "The Sun / Don't Fear the Reaper Ending" },
+      wpn_arch: { desc: "Kerry Eurodyne's Revolver; high electrical damage and stun — compatible with Dual Wield (2.5).", src: "Side Job 'A Like Supreme'" },
+      wpn_lch: { desc: "Jackie's pistol pair; ideal for Patch 2.5 Dual-Wielding with fast reload synergy.", src: "Side Job 'Heroes' (El Coyote Cojo)" },
+      wpn_dat: { desc: "Fires two bullets per trigger pull (costs minimal HP); strong in Stealth or Dual Wield.", src: "Side Job 'Ex-Factor' (Maiko's Office, Clouds)" },
+      wpn_rosc: { desc: "Leg shots knock enemies down; follow-up headshots are guaranteed Crits.", src: "Phantom Liberty Gig 'Waiting for Dodger' (Dogtown)" },
+      wpn_amn: { desc: "Cassidy's Revolver; ultra-fast hip-fire rate — strong with Heywood Hurricane (2.5).", src: "Aldecaldos Camp (Shooting Contest in Finale)" },
+      wpn_pslv: { desc: "Saratoga SMG with maximum fire rate and an 85-round magazine.", src: "Main Quest 'Riders on the Storm' (Wraiths Camp)" },
+      wpn_fenr: { desc: "Electrical SMG; builds up EMP blasts and disables enemy cyberware.", src: "Side Job 'Losing My Religion / Sacrum Profanum' (Northside)" },
+      wpn_buzz: { desc: "Fires armor-piercing rounds that penetrate thick cover like Tech Weapons.", src: "Crafting Spec: Organized Crime in Northside (Watson)" },
+      wpn_ereb: { desc: "Iconic Blackwall SMG; instantly executes low-Health enemies via Blackwall energy.", src: "Phantom Liberty Quest 'Somewhat Damaged' (Cynosure Schematic)" },
+      wpn_pslm: { desc: "Copperhead Assault Rifle with high thermal damage and explosive rounds.", src: "Crafting Spec: Organized Crime in Northside (Watson)" },
+      wpn_kyub: { desc: "Semi-auto precision Assault Rifle with two open mod slots (strong with silencer).", src: "Dogtown (Central Pool in Terra Cognita)" },
+      wpn_guts: { desc: "Rebecca's Carnage Shotgun with massive close-range damage and kick.", src: "Memorial Park (Corpo Plaza, behind bushes)" },
+      wpn_sov: { desc: "Double-barreled Shotgun; fires both barrels at once and guarantees Crits at close range.", src: "Crafting Spec: Organized Crime in Japantown" },
+      wpn_dez: { desc: "Iconic double-barreled Shotgun with explosive thermal shells and movement speed bonus.", src: "Phantom Liberty Gig 'The Man Who Killed Jason Foreman'" },
+      wpn_ovw: { desc: "Panam's Grad Sniper Rifle; the only silenced Sniper Rifle in the game.", src: "Side Job 'Riders on the Storm' (Panam Questline)" },
+      wpn_ofiv: { desc: "Fires high-explosive anti-materiel rounds with area-of-effect blast damage.", src: "Side Job 'Beat on the Brat: Arroyo' (Buck Arnold)" },
+      wpn_lizz: { desc: "Fires 4 projectiles per shot (5 when charged) with high burn chance.", src: "Lizzie's Bar (Basement during Act 1/2)" },
+      wpn_comr: { desc: "Single-shot Tech Revolver with extreme explosive damage; reloads on quick melee.", src: "Crafting Spec: Organized Crime in Arroyo (Santo Domingo)" },
+      wpn_pari: { desc: "Reed's silenced Tech Pistol; penetrates walls completely silently.", src: "Phantom Liberty (Reed Path Finale)" },
+      wpn_raij: { desc: "Iconic Senkoh SMG; fires full-auto through walls with zero charge time.", src: "Phantom Liberty (Access Checkpoint Chest in Dogtown)" },
+      wpn_widw: { desc: "Nash's Achilles Precision Rifle; fires twin bursts and poisons enemies.", src: "Main Quest 'Ghost Town' (Rocky Ridge Cave)" },
+      wpn_brk: { desc: "Nekomata Sniper Rifle; pierces walls and ricochets multiple times.", src: "Crafting Spec: Organized Crime in Rancho Coronado" },
+      wpn_rase: { desc: "Iconic Tech Sniper Rifle; projectiles pierce targets and redirect to nearby enemies.", src: "Phantom Liberty Main Quest 'You Know My Name'" },
+      wpn_ordr: { desc: "Iconic Satara Tech Shotgun; vaporizes enemies above 66% charge with EMP damage.", src: "Dogtown Black Market Vendor (Herold, EBM Petrochem Stadium)" },
+      wpn_byak: { desc: "Enables leap attacks and removes the attack speed cap after every kill.", src: "Reward: Complete all 8 Wakako Okada Gigs" },
+      wpn_scal: { desc: "+50% Crit Chance and guaranteed Bleeding while Sandevistan is active.", src: "Side Job 'Big in Japan' (Afterlife / Kabuki)" },
+      wpn_erra: { desc: "Thermal Katana; guarantees 100% critical hits against burning enemies.", src: "Main Quest 'Disasterpiece' (Power Plant Furnace)" },
+      wpn_sat: { desc: "Draw-leap attack inflicts heavy Bleeding; pairs with Nehan for instant hemorrhage healing.", src: "Konpeki Plaza Roof (during 'The Heist')" },
+      wpn_neha: { desc: "Saburo's Throwing Knife; combines with Satori Bleeding for strong life-steal DoT.", src: "Konpeki Plaza Penthouse (during 'The Heist')" },
+      wpn_agao: { desc: "Iconic Throwing Axe; critical hits trigger strong EMP blasts around the target.", src: "Dogtown (Terra Cognita Boss)" },
+      wpn_bf9k: { desc: "Iconic blunt melee weapon with high stun and Crit Chance.", src: "Crash Site on the edge of Rancho Coronado (Cliff)" },
+      wpn_sasq: { desc: "Two-handed Hammer with extreme single-hit damage and armor penetration.", src: "Main Quest 'I Walk the Line' (GIM, Pacifica)" },
+      wpn_gen_p: { desc: "Placeholder for any non-iconic Power Weapon (e.g. Nue, Unity, Overture, Saratoga, Ajax, Crusher).", src: "Weapon Vendors / Loot (Tier 1 to 5++ with 2 Mod Slots)" },
+      wpn_gen_t: { desc: "Placeholder for any non-iconic Tech Weapon (e.g. Omaha, Quasar, Kenshin, Achilles, Satara, Nekomata).", src: "Weapon Vendors / Loot (Tier 1 to 5++ with 2 Mod Slots)" },
+      wpn_gen_s: { desc: "Placeholder for any non-iconic Smart Weapon (e.g. Yukimura, Chao, Dian, G-58, Sidewinder, Palica).", src: "Weapon Vendors / Loot (Tier 1 to 5++ with 2 Mod Slots)" },
+      wpn_gen_m: { desc: "Placeholder for non-iconic Melee or Thrown Weapons (e.g. Katana, Punknife, Tomahawk, Baseball Bat).", src: "Melee Vendors / Loot (Tier 1 to 5++ with 2 Mod Slots)" },
+
+      // === RELIC (7) ===
+      rel_va: { desc: "Detects weakspots on enemies. Hitting them guarantees 100% Crit Chance, armor penetration & EMP.", src: "Phantom Liberty Relic Tree (3/3 Points)" },
+      rel_ml: { desc: "Destroying a weakspot grants +10% new weakspot frequency and +10% Crit Damage (up to 5x).", src: "Phantom Liberty Relic Tree (1/1 Point)" },
+      rel_ec: { desc: "Activating Optical Camo in combat immediately drops enemy combat detection.", src: "Phantom Liberty Relic Tree (3/3 Points)" },
+      rel_sp: { desc: "Briefly slows time when an enemy detects you while sneaking.", src: "Phantom Liberty Relic Tree (1/1 Point)" },
+      rel_jb: { desc: "Unlocks upgraded abilities for Monowire (Control Hack slot), Mantis Blades, Gorilla Arms & Launcher.", src: "Phantom Liberty Relic Tree (3/3 Points)" },
+      rel_dt: { desc: "Spreads Monowire Quickhacks to additional hit targets or upgrades other Arm Cyberware.", src: "Phantom Liberty Relic Tree (1/1 Point)" },
+      rel_sm: { desc: "Monowire attacks cripple enemies and automatically apply weakspot detection.", src: "Phantom Liberty Relic Tree (3/3 Points)" }
+    };
+
     const lookup = {
       attr: new Map(DB.attributes.map(x => [x.id, x])),
       perk: new Map(DB.perks.map(x => [x.id, x])),
@@ -3328,6 +3835,259 @@
     let activeCatalogType = null;
     let catalogSubFilter = "ALL";
     let catalogDlcFilter = "all";
+    const LANG_KEY = "cp2077_modular_hud_v251_lang";
+    let currentLang = "en";
+
+    const I18N = {
+      en: {
+        savedBuildsGroup: "SAVED BUILDS",
+        openPerks: "+ SELECT PERKS",
+        openWeapons: "+ WEAPONS",
+        switchOs: "SWITCH",
+        activeCount: "{n} ACTIVE",
+        emptyCw: "No implants selected — click '+ CYBERWARE'",
+        emptyQh: "Click '+ HACKS'",
+        emptyWpn: "Click '+ WEAPONS'",
+        emptyRelicPl: "Click '+ RELIC' nodes",
+        plOnlyShort: "Phantom Liberty only",
+        plOnlyUpper: "NUR PHANTOM LIBERTY",
+        plOnlyUpperText: "PHANTOM LIBERTY ONLY",
+        lockedPl: "LOCKED // PHANTOM LIBERTY ONLY",
+        levelStat: "LEVEL {v} / 20",
+        rankStat: "RANK {v} / {m} (REQ {a} {t})",
+        qualityQh: "TIER {t}",
+        qualityWpn: "TIER {t} · LV.{l}",
+        warnReqAttr: "WARNING: REQUIRES {a} {t}",
+        warnReqLvl: "REQUIRES LV.{l} / SC.{s}",
+        closeEsc: "CLOSE [ESC]",
+        searchPlaceholder: "Search by name, effect, or keyword...",
+        dlcAll: "ALL",
+        catTitles: {
+          perks: "PERK CATALOG // PATCH 2.51",
+          cw: "CYBERWARE CATALOG // ALL 10 SLOTS",
+          qh: "QUICKHACK CATALOG",
+          wpn: "WEAPON CATALOG",
+          relic: "RELIC SKILL TREE // PHANTOM LIBERTY"
+        },
+        catDefault: "CATALOG",
+        catActive: "ACTIVE",
+        aiPromptTitle: "AI AGENT EXPORT PROMPT",
+        aiPromptSub: "Copies schema, rules & all 352 IDs so any AI agent can output an importable build.",
+        aiPromptBtn: "COPY AI PROMPT",
+        aiPromptCopiedBtn: "COPIED",
+        jsonPlaceholder: "Paste build JSON here to import...",
+        jsonReady: "Ready for export or import",
+        jsonCopied: "JSON copied to clipboard",
+        jsonSelected: "Text selected (Ctrl+C to copy)",
+        jsonFileBtn: ".JSON LOAD",
+        jsonSaveBtn: ".JSON SAVE",
+        jsonCopyBtn: "COPY",
+        jsonImportBtn: "IMPORT JSON",
+        jsonBackupNote: "NOTE: Builds auto-save to your browser's localStorage. For permanent backups or switching devices, download a .json file or copy a LINK.",
+        jsonDownloaded: "Downloaded {f}",
+        jsonLoaded: "Loaded {f} — click IMPORT JSON or inspect",
+        jsonImportOk: "IMPORT SUCCESSFUL",
+        jsonImportErr: "ERROR: Invalid JSON format",
+        aiCopiedStatus: "AI prompt (schema + all 352 IDs) copied to clipboard",
+        aiBlockedStatus: "Clipboard blocked — prompt selected (Ctrl+C)",
+        inspAiCat: "SYSTEM // AI AGENT PROMPT",
+        inspAiSub: "SCHEMA + 352 DATABASE IDS",
+        inspAiTitle: "Export prompt copied to clipboard",
+        inspSavedCat: "SYSTEM // BUILD SAVED",
+        inspSavedTitle: "Build saved locally in browser (tip: export .JSON for backup)",
+        inspDelCat: "SYSTEM // BUILD DELETED",
+        inspDelTitle: "Saved build removed",
+        inspShareCat: "SYSTEM // SHARE LINK",
+        inspLinkCopied: "LINK COPIED TO CLIPBOARD",
+        inspHashUpdated: "URL HASH UPDATED",
+        inspImportCat: "SYSTEM // JSON IMPORT",
+        inspDefaultCat: "CP2077 // v2.51 BUILD HUD",
+        inspDefaultSub: "HOVER ANY ELEMENT",
+        inspDefaultTitle: "Modular Build Planner Ready",
+        inspDefaultSource: "L-Click +1 · R-Click -1 · Shift+Click Max",
+        inspDefaultDesc: "Select any modules from the catalog via \"+ SELECT PERKS\", \"+ CYBERWARE\", \"+ HACKS\", or \"+ WEAPONS\". Hover over any element for details, level requirements, and synergies.",
+        titles: {
+          presetSelect: "Select build preset or saved build",
+          delBuild: "Delete saved build",
+          buildTitle: "Click to rename",
+          chipLvl: "L-Click +1 | R-Click -1 | Mouse Wheel",
+          chipSc: "Street Cred: L-Click +1 | R-Click -1 | Mouse Wheel",
+          saveBuild: "Save current build locally",
+          shareUrl: "Copy shareable build link",
+          jsonModal: "Import or export build as JSON",
+          cwMeter: "Cyberware Capacity Utilization",
+          aiPromptBtn: "Copy prompt for AI agents to clipboard",
+          jsonFile: "Load .json file from disk",
+          jsonDownload: "Download build as .json file"
+        }
+      },
+      de: {
+        savedBuildsGroup: "GESPEICHERTE BUILDS",
+        openPerks: "+ PERKS WÄHLEN",
+        openWeapons: "+ WAFFEN",
+        switchOs: "WECHSELN",
+        activeCount: "{n} AKTIV",
+        emptyCw: "Keine Implantate gewählt — '+ CYBERWARE' klicken",
+        emptyQh: "+ HACKS wählen",
+        emptyWpn: "+ WAFFEN wählen",
+        emptyRelicPl: "+ RELIC Knoten wählen",
+        plOnlyShort: "Nur Phantom Liberty",
+        plOnlyUpper: "NUR PHANTOM LIBERTY",
+        plOnlyUpperText: "NUR PHANTOM LIBERTY",
+        lockedPl: "GESPERRT // NUR PHANTOM LIBERTY",
+        levelStat: "STUFE {v} / 20",
+        rankStat: "RANG {v} / {m} (REQ {a} {t})",
+        qualityQh: "QUALITÄT {t}",
+        qualityWpn: "QUALITÄT {t} · LV.{l}",
+        warnReqAttr: "WARNUNG: BENÖTIGT {a} {t}",
+        warnReqLvl: "BENÖTIGT LV.{l} / SC.{s}",
+        closeEsc: "SCHLIESSEN [ESC]",
+        searchPlaceholder: "Suchen nach Name, Effekt oder Stichwort...",
+        dlcAll: "ALLE",
+        catTitles: {
+          perks: "PERK-KATALOG // PATCH 2.51",
+          cw: "CYBERWARE-KATALOG // ALLE 10 SLOTS",
+          qh: "QUICKHACK-KATALOG",
+          wpn: "WAFFEN-KATALOG",
+          relic: "RELIC SKILL TREE // PHANTOM LIBERTY"
+        },
+        catDefault: "KATALOG",
+        catActive: "AKTIV",
+        aiPromptTitle: "KI-AGENT EXPORT-PROMPT",
+        aiPromptSub: "Kopiert Schema, Regeln & alle 352 IDs, damit ein KI-Agent dein Build direkt importierbar ausgibt.",
+        aiPromptBtn: "KI-PROMPT KOPIEREN",
+        aiPromptCopiedBtn: "KOPIERT",
+        jsonPlaceholder: "Füge hier ein Build-JSON zum Importieren ein...",
+        jsonReady: "Bereit für Export oder Import",
+        jsonCopied: "JSON in Zwischenablage kopiert",
+        jsonSelected: "Text markiert (Strg+C zum Kopieren)",
+        jsonFileBtn: ".JSON LADEN",
+        jsonSaveBtn: ".JSON DATEI",
+        jsonCopyBtn: "KOPIEREN",
+        jsonImportBtn: "JSON IMPORTIEREN",
+        jsonBackupNote: "HINWEIS: Builds werden lokal im Browser (localStorage) gespeichert. Für dauerhafte Backups oder Gerätewechsel als .json herunterladen oder per LINK sichern.",
+        jsonDownloaded: "{f} heruntergeladen",
+        jsonLoaded: "{f} geladen — jetzt JSON IMPORTIEREN klicken",
+        jsonImportOk: "IMPORT ERFOLGREICH",
+        jsonImportErr: "FEHLER: Ungültiges JSON-Format",
+        aiCopiedStatus: "KI-Prompt (Schema + alle 352 IDs) in Zwischenablage kopiert",
+        aiBlockedStatus: "Zwischenablage blockiert — Prompt markiert (Strg+C)",
+        inspAiCat: "SYSTEM // KI-AGENT PROMPT",
+        inspAiSub: "SCHEMA + 352 DATENBANK-IDS",
+        inspAiTitle: "Export-Prompt in Zwischenablage kopiert",
+        inspSavedCat: "SYSTEM // BUILD GESPEICHERT",
+        inspSavedTitle: "Build lokal im Browser gesichert (Tipp: .JSON für Backup)",
+        inspDelCat: "SYSTEM // BUILD GELÖSCHT",
+        inspDelTitle: "Gespeichertes Build entfernt",
+        inspShareCat: "SYSTEM // SHARE LINK",
+        inspLinkCopied: "LINK IN ZWISCHENABLAGE",
+        inspHashUpdated: "URL-HASH AKTUALISIERT",
+        inspImportCat: "SYSTEM // JSON IMPORT",
+        inspDefaultCat: "CP2077 // v2.51 BUILD HUD",
+        inspDefaultSub: "HOVER ANY ELEMENT",
+        inspDefaultTitle: "Modular Build Planner Bereit",
+        inspDefaultSource: "L-Klick +1 · R-Klick -1 · Shift+Klick Max",
+        inspDefaultDesc: "Wähle über \"+ PERKS WÄHLEN\", \"+ CYBERWARE\", \"+ HACKS\" oder \"+ WAFFEN\" beliebige Bausteine aus dem Katalog aus. Fahre mit der Maus über ein Element für Details, Level-Anforderungen und Synergien.",
+        titles: {
+          presetSelect: "Build-Preset oder gespeichertes Build wählen",
+          delBuild: "Gespeichertes Build löschen",
+          buildTitle: "Klicken zum Umbenennen",
+          chipLvl: "Links-Klick +1 | Rechts-Klick -1 | Mausrad",
+          chipSc: "Street Cred: Links-Klick +1 | Rechts-Klick -1 | Mausrad",
+          saveBuild: "Aktuelles Build lokal speichern",
+          shareUrl: "Build-Link in Zwischenablage kopieren",
+          jsonModal: "Build als JSON importieren oder exportieren",
+          cwMeter: "Cyberware-Kapazitätsauslastung",
+          aiPromptBtn: "Prompt für KI-Agents in Zwischenablage kopieren",
+          jsonFile: ".json-Datei von Festplatte laden",
+          jsonDownload: "Build als .json-Datei herunterladen"
+        }
+      }
+    };
+
+    function t(key, vars = {}) {
+      const dict = I18N[currentLang] || I18N.en;
+      let val = dict[key] !== undefined ? dict[key] : (I18N.en[key] || key);
+      if (typeof val === "string") {
+        Object.entries(vars).forEach(([k, v]) => {
+          val = val.replace(new RegExp("\\{" + k + "\\}", "g"), String(v));
+        });
+      }
+      return val;
+    }
+
+    function getItemDesc(item) {
+      if (!item) return "";
+      if (currentLang === "en" && DB_EN[item.id]?.desc) return DB_EN[item.id].desc;
+      return item.desc || "";
+    }
+
+    function getItemSrc(item) {
+      if (!item) return "";
+      if (currentLang === "en" && DB_EN[item.id]?.src) return DB_EN[item.id].src;
+      return item.src || "";
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === "de" ? "de" : "en";
+      document.documentElement.lang = currentLang;
+      try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+
+      document.getElementById("btn-lang-en")?.classList.toggle("active", currentLang === "en");
+      document.getElementById("btn-lang-de")?.classList.toggle("active", currentLang === "de");
+
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      const setTitle = (id, txt) => { const el = document.getElementById(id); if (el) el.title = txt; };
+
+      setTxt("btn-open-perks", t("openPerks"));
+      setTxt("btn-open-wpn", t("openWeapons"));
+      setTxt("btn-switch-os", t("switchOs"));
+      setTxt("btn-close-catalog", t("closeEsc"));
+      setTxt("btn-close-json", t("closeEsc"));
+      setTxt("btn-dlc-all", t("dlcAll"));
+      setTxt("ai-prompt-title", t("aiPromptTitle"));
+      setTxt("ai-prompt-sub", t("aiPromptSub"));
+      setTxt("ai-prompt-btn-label", t("aiPromptBtn"));
+      setTxt("btn-json-file", t("jsonFileBtn"));
+      setTxt("btn-json-download", t("jsonSaveBtn"));
+      setTxt("btn-json-copy", t("jsonCopyBtn"));
+      setTxt("btn-json-import", t("jsonImportBtn"));
+      setTxt("json-backup-note", t("jsonBackupNote"));
+
+      const catSearch = document.getElementById("catalog-search");
+      if (catSearch) catSearch.placeholder = t("searchPlaceholder");
+      const jsonAreaEl = document.getElementById("json-textarea");
+      if (jsonAreaEl) jsonAreaEl.placeholder = t("jsonPlaceholder");
+
+      const tt = (I18N[currentLang] || I18N.en).titles;
+      setTitle("preset-select", tt.presetSelect);
+      setTitle("btn-delete-build", tt.delBuild);
+      setTitle("build-title-wrap", tt.buildTitle);
+      setTitle("chip-lvl", tt.chipLvl);
+      setTitle("chip-sc", tt.chipSc);
+      setTitle("btn-save-build", tt.saveBuild);
+      setTitle("btn-share-url", tt.shareUrl);
+      setTitle("btn-json-modal", tt.jsonModal);
+      setTitle("cw-cap-meter", tt.cwMeter);
+      setTitle("btn-copy-ai-prompt", tt.aiPromptBtn);
+      setTitle("btn-json-file", tt.jsonFile);
+      setTitle("btn-json-download", tt.jsonDownload);
+
+      // Update default inspector if still showing welcome message
+      setTxt("insp-cat", t("inspDefaultCat"));
+      setTxt("insp-sub", t("inspDefaultSub"));
+      setTxt("insp-title", t("inspDefaultTitle"));
+      setTxt("insp-source", t("inspDefaultSource"));
+      setTxt("insp-desc", t("inspDefaultDesc"));
+
+      refreshPresetDropdown();
+      renderWorkspace();
+      if (activeCatalogType && document.getElementById("modal-catalog")?.classList.contains("open")) {
+        const catTitles = t("catTitles");
+        setTxt("catalog-modal-title", catTitles[activeCatalogType] || t("catDefault"));
+        renderCatalogList();
+      }
+    }
 
     function cloneObj(o) {
       return JSON.parse(JSON.stringify(o));
@@ -3464,7 +4224,7 @@
       const userKeys = Object.keys(savedBuilds);
       if (userKeys.length > 0) {
         const optGrpUser = document.createElement("optgroup");
-        optGrpUser.label = "GESPEICHERTE BUILDS";
+        optGrpUser.label = t("savedBuildsGroup");
         userKeys.forEach(k => {
           const opt = document.createElement("option");
           opt.value = k;
@@ -3574,29 +4334,29 @@
       inspSub.classList.toggle("gold", isGold && !warnMsg);
 
       inspTitle.textContent = item.name;
-      inspSource.textContent = item.src || "";
-      inspDesc.textContent = item.desc || "";
+      inspSource.textContent = getItemSrc(item);
+      inspDesc.textContent = getItemDesc(item);
 
       let statusText = "";
       if (dlcLocked) {
-        statusText = "GESPERRT // NUR PHANTOM LIBERTY";
+        statusText = t("lockedPl");
       } else if (kind === "attr") {
-        statusText = `STUFE ${currentBuild.attrs[item.id]} / 20`;
+        statusText = t("levelStat", { v: currentBuild.attrs[item.id] });
       } else if (kind === "perk") {
         const v = currentBuild.perks[item.id] || 0;
-        statusText = `RANG ${v} / ${item.max} (REQ ${lookup.attr.get(item.attr).short} ${item.tier})`;
+        statusText = t("rankStat", { v, m: item.max, a: lookup.attr.get(item.attr).short, t: item.tier });
       } else if (kind === "relic") {
         const v = currentBuild.relic[item.id] || 0;
         statusText = `RELIC ${v} / ${item.max} PTS`;
       } else if (kind === "qh") {
         const v = currentBuild.quickhacks[item.id] || 0;
-        statusText = `QUALITÄT ${QH_TIERS[v]}`;
+        statusText = t("qualityQh", { t: QH_TIERS[v] });
       } else if (kind === "cw") {
         const v = currentBuild.cyberware[item.id] || 0;
         statusText = `${GEAR_TIERS[v]} · ${item.cap} CAP · LV.${item.reqLvl}`;
       } else if (kind === "wpn") {
         const v = currentBuild.weapons[item.id] || 0;
-        statusText = `QUALITÄT ${GEAR_TIERS[v]} · LV.${item.reqLvl || 1}`;
+        statusText = t("qualityWpn", { t: GEAR_TIERS[v], l: item.reqLvl || 1 });
       }
 
       inspStatus.textContent = statusText;
@@ -3783,7 +4543,7 @@
             const rank = lockedDlc ? 0 : (currentBuild.perks[pk.id] || 0);
             const unlocked = isPerkUnlocked(pk);
             const warn = !lockedDlc && rank > 0 && !unlocked
-              ? `WARNUNG: BENÖTIGT ${attr.short} ${pk.tier}`
+              ? t("warnReqAttr", { a: attr.short, t: pk.tier })
               : "";
 
             const row = document.createElement("div");
@@ -3802,7 +4562,7 @@
               currentBuild.perks[pk.id] = e.shiftKey ? (cur >= pk.max ? 0 : pk.max) : (cur < pk.max ? cur + 1 : 0);
               persistCurrentBuild();
               renderWorkspace();
-              const newWarn = currentBuild.perks[pk.id] > 0 && !isPerkUnlocked(pk) ? `WARNUNG: BENÖTIGT ${attr.short} ${pk.tier}` : "";
+              const newWarn = currentBuild.perks[pk.id] > 0 && !isPerkUnlocked(pk) ? t("warnReqAttr", { a: attr.short, t: pk.tier }) : "";
               showInspector(pk, "perk", newWarn);
             });
             row.addEventListener("contextmenu", (e) => {
@@ -3871,7 +4631,7 @@
           const lockedDlc = Boolean(cw.dlc && !isPL);
           const tier = lockedDlc ? 0 : (currentBuild.cyberware[cw.id] || 0);
           const lvlWarn = !lockedDlc && tier > 0 && (currentBuild.level < cw.reqLvl || currentBuild.streetCred < (cw.reqSc || 1))
-            ? `BENÖTIGT LV.${cw.reqLvl} / SC.${cw.reqSc || 1}`
+            ? t("warnReqLvl", { l: cw.reqLvl, s: cw.reqSc || 1 })
             : "";
 
           const row = document.createElement("div");
@@ -3913,11 +4673,11 @@
       if (cwMount.children.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty-slot-hint";
-        empty.textContent = "Keine Implantate gewählt — '+ CYBERWARE' klicken";
+        empty.textContent = t("emptyCw");
         empty.addEventListener("click", () => openCatalog("cw"));
         cwMount.appendChild(empty);
       }
-      document.getElementById("meta-cw-slots").textContent = `${totalCwCount} AKTIV`;
+      document.getElementById("meta-cw-slots").textContent = t("activeCount", { n: totalCwCount });
 
       // 4. Column 3: Context-Sensitive Quickhacks / OS Telemetry, Weapons & Relic
       const osItem = getActiveOsItem();
@@ -3947,7 +4707,7 @@
             </div>
             <span class="badge-rank" style="color:var(--accent-yellow);border-color:rgba(252,238,9,0.5);">${GEAR_TIERS[osTier]}</span>
           </div>
-          <div class="os-hero-desc">${escapeHtml(osItem.desc)}</div>
+          <div class="os-hero-desc">${escapeHtml(getItemDesc(osItem))}</div>
         `;
         osMount.onmouseenter = () => showInspector(osItem, "cw");
       }
@@ -3994,7 +4754,7 @@
         const empty = document.createElement("div");
         empty.className = "empty-slot-hint";
         empty.style.gridColumn = "span 2";
-        empty.textContent = "+ HACKS wählen";
+        empty.textContent = t("emptyQh");
         empty.addEventListener("click", () => openCatalog("qh"));
         qhMount.appendChild(empty);
       }
@@ -4047,11 +4807,11 @@
       if (selWpns.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty-slot-hint";
-        empty.textContent = "+ WAFFEN wählen";
+        empty.textContent = t("emptyWpn");
         empty.addEventListener("click", () => openCatalog("wpn"));
         wpnMount.appendChild(empty);
       }
-      document.getElementById("meta-wpn-count").textContent = `${activeWpnCount} AKTIV`;
+      document.getElementById("meta-wpn-count").textContent = t("activeCount", { n: activeWpnCount });
 
       // Relic
       const relMount = document.getElementById("mount-relic");
@@ -4091,7 +4851,7 @@
         const empty = document.createElement("div");
         empty.className = "empty-slot-hint";
         empty.style.gridColumn = "span 2";
-        empty.textContent = isPL ? "+ RELIC Knoten wählen" : "Nur Phantom Liberty";
+        empty.textContent = isPL ? t("emptyRelicPl") : t("plOnlyShort");
         if (isPL) empty.addEventListener("click", () => openCatalog("relic"));
         relMount.appendChild(empty);
       }
@@ -4114,7 +4874,7 @@
       const relEl = document.getElementById("cnt-relic");
       relEl.textContent = isPL ? `${caps.relicUsed} / 15` : "0 / 0";
       relEl.classList.toggle("over", caps.relicUsed > 15);
-      document.getElementById("meta-relic").textContent = isPL ? `${caps.relicUsed} / 15 PTS` : "NUR PHANTOM LIBERTY";
+      document.getElementById("meta-relic").textContent = isPL ? `${caps.relicUsed} / 15 PTS` : t("plOnlyUpperText");
 
       const cwEl = document.getElementById("cnt-cwcap");
       cwEl.textContent = `${caps.cwUsed} / ${caps.cwMax}`;
@@ -4159,14 +4919,8 @@
       catalogDlcFilter = "all";
       document.getElementById("catalog-search").value = "";
 
-      const titles = {
-        perks: "PERK-KATALOG // PATCH 2.51",
-        cw: "CYBERWARE-KATALOG // ALLE 10 SLOTS",
-        qh: "QUICKHACK-KATALOG",
-        wpn: "WAFFEN-KATALOG",
-        relic: "RELIC SKILL TREE // PHANTOM LIBERTY"
-      };
-      document.getElementById("catalog-modal-title").textContent = titles[type] || "KATALOG";
+      const titles = t("catTitles");
+      document.getElementById("catalog-modal-title").textContent = titles[type] || t("catDefault");
 
       const subWrap = document.getElementById("catalog-subfilters");
       subWrap.innerHTML = "";
@@ -4230,7 +4984,7 @@
         }
 
         if (query) {
-          const hay = `${item.name} ${item.sub || ""} ${item.desc || ""}`.toLowerCase();
+          const hay = `${item.name} ${item.sub || ""} ${getItemDesc(item)} ${item.desc || ""}`.toLowerCase();
           if (!hay.includes(query)) return false;
         }
         return true;
@@ -4258,7 +5012,7 @@
           </div>
           <div class="cat-card-badges">
             <span class="${item.dlc ? "tag-gold" : "tag-muted"}">${item.dlc ? "PL" : "BASE"}</span>
-            <span class="cat-check">${isSelected ? "AKTIV" : "+ ADD"}</span>
+            <span class="cat-check">${isSelected ? t("catActive") : "+ ADD"}</span>
           </div>
         `;
         card.addEventListener("mouseenter", () => showInspector(item, activeCatalogType === "perks" ? "perk" : activeCatalogType));
@@ -4291,9 +5045,15 @@
        EVENT BINDINGS & INIT
        ======================================================================== */
     document.addEventListener("DOMContentLoaded", () => {
+      try {
+        const savedLang = localStorage.getItem(LANG_KEY);
+        if (savedLang === "de" || savedLang === "en") currentLang = savedLang;
+      } catch (e) {}
       loadInitialState();
-      refreshPresetDropdown();
-      renderWorkspace();
+      applyLanguage(currentLang);
+
+      document.getElementById("btn-lang-en").addEventListener("click", () => applyLanguage("en"));
+      document.getElementById("btn-lang-de").addEventListener("click", () => applyLanguage("de"));
 
       // Preset Switcher
       document.getElementById("preset-select").addEventListener("change", (e) => {
@@ -4338,9 +5098,9 @@
         persistCurrentBuild();
         refreshPresetDropdown();
         renderWorkspace();
-        inspCat.textContent = "SYSTEM // BUILD GELÖSCHT";
+        inspCat.textContent = t("inspDelCat");
         inspSub.textContent = deletedName;
-        inspTitle.textContent = "Gespeichertes Build entfernt";
+        inspTitle.textContent = t("inspDelTitle");
         inspStatus.textContent = "LOCAL STORAGE OK";
       });
 
@@ -4428,9 +5188,9 @@
         savedBuilds[currentBuild.id] = cloneObj(currentBuild);
         persistCurrentBuild();
         refreshPresetDropdown();
-        inspCat.textContent = "SYSTEM // BUILD GESPEICHERT";
+        inspCat.textContent = t("inspSavedCat");
         inspSub.textContent = currentBuild.name;
-        inspTitle.textContent = "Build lokal im Browser gesichert";
+        inspTitle.textContent = t("inspSavedTitle");
         inspStatus.textContent = "LOCAL STORAGE OK";
       });
 
@@ -4444,11 +5204,11 @@
         }
         try {
           await navigator.clipboard.writeText(window.location.href);
-          inspStatus.textContent = "LINK IN ZWISCHENABLAGE";
+          inspStatus.textContent = t("inspLinkCopied");
         } catch (e) {
-          inspStatus.textContent = "URL-HASH AKTUALISIERT";
+          inspStatus.textContent = t("inspHashUpdated");
         }
-        inspCat.textContent = "SYSTEM // SHARE LINK";
+        inspCat.textContent = t("inspShareCat");
         inspTitle.textContent = currentBuild.name;
       });
 
@@ -4457,8 +5217,8 @@
       const jsonArea = document.getElementById("json-textarea");
       const jsonStatus = document.getElementById("json-status");
 
-      document.getElementById("btn-json-modal").addEventListener("click", () => {
-        const exportObj = {
+      function getCurrentExportJson() {
+        return JSON.stringify({
           name: currentBuild.name,
           mode: currentBuild.mode,
           level: currentBuild.level,
@@ -4469,20 +5229,53 @@
           quickhacks: currentBuild.quickhacks,
           weapons: currentBuild.weapons,
           relic: currentBuild.relic
-        };
-        jsonArea.value = JSON.stringify(exportObj, null, 2);
-        jsonStatus.textContent = "Aktuelles Build als JSON bereit";
+        }, null, 2);
+      }
+
+      document.getElementById("btn-json-modal").addEventListener("click", () => {
+        jsonArea.value = getCurrentExportJson();
+        jsonStatus.textContent = t("jsonReady");
         jsonModal.classList.add("open");
       });
 
       document.getElementById("btn-json-copy").addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(jsonArea.value);
-          jsonStatus.textContent = "JSON in Zwischenablage kopiert";
+          jsonStatus.textContent = t("jsonCopied");
         } catch (e) {
           jsonArea.select();
-          jsonStatus.textContent = "Text markiert (Strg+C zum Kopieren)";
+          jsonStatus.textContent = t("jsonSelected");
         }
+      });
+
+      document.getElementById("btn-json-download").addEventListener("click", () => {
+        const content = jsonArea.value.trim() || getCurrentExportJson();
+        const slug = (currentBuild.name || "cp2077-build").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "cp2077-build";
+        const filename = `${slug}.json`;
+        const blob = new Blob([content], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        jsonStatus.textContent = t("jsonDownloaded", { f: filename });
+      });
+
+      const jsonFileInput = document.getElementById("json-file-input");
+      document.getElementById("btn-json-file").addEventListener("click", () => jsonFileInput.click());
+      jsonFileInput.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          jsonArea.value = String(reader.result || "");
+          jsonStatus.textContent = t("jsonLoaded", { f: file.name });
+        };
+        reader.readAsText(file);
+        jsonFileInput.value = "";
       });
 
       function buildAiExportPrompt() {
@@ -4527,7 +5320,37 @@
           .map(r => `${r.id}=${r.name}(max:${r.max})`)
           .join(", ");
 
-        return [
+        const isEn = currentLang !== "de";
+        const headerLines = isEn ? [
+          "TASK: Convert the previously planned Cyberpunk 2077 (Patch 2.51) build into a directly importable JSON for 'CP2077 // v2.51 Modular Build HUD'.",
+          "",
+          "STRICT RULES:",
+          "1. Output ONLY a single valid JSON code block with no explanatory text before or after.",
+          "2. Use ONLY the exact IDs listed below (never invent or alter IDs).",
+          "3. mode: \"60\" for Phantom Liberty (Level 1-60, max 81 Attribute pts) or \"50\" for Base Game (Level 1-50, max 71 Attribute pts, no [PL] items, relic: {}).",
+          "4. attrs: Always include all 5 keys (attr_int, attr_tech, attr_ref, attr_body, attr_cool), values 3-20. Sum <= 22 + (level - 1).",
+          "5. perks: Object { \"<perk_id>\": <rank> } with rank 1..max. Include Attribute tier (T4/T9/T15/T20) and all prerequisite perks (req).",
+          "6. cyberware: Object { \"<cw_id>\": <tier> } with tier 1..6 (1=T1, 2=T2, 3=T3, 4=T4, 5=T5, 6=5++). Pick EXACTLY ONE Operating System (slot: os). Slot limits: os=1, frontal=3, face=1 (PL:2), hands=1 (with pk_amb:2), circulatory=3, nervous=3, skeleton=2 (with pk_ltc:3), skin=3, legs=1, arms=1.",
+          "7. quickhacks: Only when a Cyberdeck (osType: cyberdeck) is equipped (max 8 entries, tier 1..5 where 5=T5*). Leave empty {} for Sandevistan, Berserk, or Chrome Compressor.",
+          "8. weapons: Object { \"<wpn_id>\": <tier> } with tier 1..6 (6=5++).",
+          "9. relic: Only for mode \"60\" (max 15 points total, values 1..max). Leave empty {} for mode \"50\".",
+          "",
+          "JSON SCHEMA & EXAMPLE:",
+          "{",
+          "  \"name\": \"BUILD NAME (MAX 48 CHARS)\",",
+          "  \"mode\": \"60\",",
+          "  \"level\": 60,",
+          "  \"streetCred\": 50,",
+          "  \"attrs\": { \"attr_int\": 3, \"attr_tech\": 20, \"attr_ref\": 20, \"attr_body\": 18, \"attr_cool\": 20 },",
+          "  \"perks\": { \"pk_atc\": 2, \"pk_drv\": 2, \"pk_ltc\": 3, \"pk_edge\": 1 },",
+          "  \"cyberware\": { \"cw_sandy_apo\": 6, \"cw_rt\": 6 },",
+          "  \"quickhacks\": {},",
+          "  \"weapons\": { \"wpn_byak\": 6 },",
+          "  \"relic\": { \"rel_va\": 3, \"rel_ml\": 1 }",
+          "}",
+          "",
+          "=== VALID DATABASE IDS (PATCH 2.51) ==="
+        ] : [
           "AUFGABE: Konvertiere das zuvor geplante Cyberpunk 2077 (Patch 2.51) Build in ein direkt importierbares JSON für das 'CP2077 // v2.51 Modular Build HUD'.",
           "",
           "STRIKTE REGELN:",
@@ -4555,7 +5378,11 @@
           "  \"relic\": { \"rel_va\": 3, \"rel_ml\": 1 }",
           "}",
           "",
-          "=== GÜLTIGE DATENBANK-IDS (PATCH 2.51) ===",
+          "=== GÜLTIGE DATENBANK-IDS (PATCH 2.51) ==="
+        ];
+
+        return [
+          ...headerLines,
           "",
           "[PERKS]",
           perksByAttr,
@@ -4569,7 +5396,7 @@
           "[WEAPONS (Tier 1-6)]",
           wpnByType,
           "",
-          "[RELIC (nur PL, max 15 Punkte gesamt)]",
+          isEn ? "[RELIC (PL only, max 15 points total)]" : "[RELIC (nur PL, max 15 Punkte gesamt)]",
           relicList
         ].join("\n");
       }
@@ -4602,20 +5429,20 @@
         const copied = await copyTextReliable(promptText);
         const btnLbl = document.getElementById("ai-prompt-btn-label");
         if (copied) {
-          jsonStatus.textContent = "KI-Prompt (Schema + alle 352 IDs) in Zwischenablage kopiert";
-          if (btnLbl) btnLbl.textContent = "KOPIERT";
+          jsonStatus.textContent = t("aiCopiedStatus");
+          if (btnLbl) btnLbl.textContent = t("aiPromptCopiedBtn");
           clearTimeout(aiPromptTimer);
           aiPromptTimer = setTimeout(() => {
-            if (btnLbl) btnLbl.textContent = "KI-PROMPT KOPIEREN";
+            if (btnLbl) btnLbl.textContent = t("aiPromptBtn");
           }, 2200);
-          inspCat.textContent = "SYSTEM // KI-AGENT PROMPT";
-          inspSub.textContent = "SCHEMA + 352 DATENBANK-IDS";
-          inspTitle.textContent = "Export-Prompt in Zwischenablage kopiert";
+          inspCat.textContent = t("inspAiCat");
+          inspSub.textContent = t("inspAiSub");
+          inspTitle.textContent = t("inspAiTitle");
           inspStatus.textContent = "CLIPBOARD OK";
         } else {
           jsonArea.value = promptText;
           jsonArea.select();
-          jsonStatus.textContent = "Zwischenablage blockiert — Prompt markiert (Strg+C)";
+          jsonStatus.textContent = t("aiBlockedStatus");
         }
       });
 
@@ -4628,11 +5455,11 @@
           refreshPresetDropdown();
           renderWorkspace();
           jsonModal.classList.remove("open");
-          inspCat.textContent = "SYSTEM // JSON IMPORT";
+          inspCat.textContent = t("inspImportCat");
           inspTitle.textContent = currentBuild.name;
-          inspStatus.textContent = "IMPORT ERFOLGREICH";
+          inspStatus.textContent = t("jsonImportOk");
         } catch (err) {
-          jsonStatus.textContent = "FEHLER: Ungültiges JSON-Format";
+          jsonStatus.textContent = t("jsonImportErr");
         }
       });
 
