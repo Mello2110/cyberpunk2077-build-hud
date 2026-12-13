@@ -5316,20 +5316,24 @@
 
         const isEn = currentLang !== "de";
         const headerLines = isEn ? [
-          "TASK: Convert the previously planned Cyberpunk 2077 (Patch 2.51) build into a directly importable JSON for 'CP2077 // v2.51 Modular Build HUD'.",
+          "TASK: Audit the previously planned Cyberpunk 2077 (Patch 2.51) build for completeness, fill any missing parts synergistically, and output a directly importable JSON for 'CP2077 // v2.51 Modular Build HUD'.",
           "",
-          "STRICT RULES:",
-          "1. Output ONLY a single valid JSON code block with no explanatory text before or after.",
-          "2. Use ONLY the exact IDs listed below (never invent or alter IDs).",
-          "3. mode: \"60\" for Phantom Liberty (Level 1-60, max 81 Attribute pts) or \"50\" for Base Game (Level 1-50, max 71 Attribute pts, no [PL] items, relic: {}).",
-          "4. attrs: Always include all 5 keys (attr_int, attr_tech, attr_ref, attr_body, attr_cool), values 3-20. Sum <= 22 + (level - 1).",
-          "5. perks: Object { \"<perk_id>\": <rank> } with rank 1..max. Include Attribute tier (T4/T9/T15/T20) and all prerequisite perks (req).",
-          "6. cyberware: Object { \"<cw_id>\": <tier> } with tier 1..6 (1=T1, 2=T2, 3=T3, 4=T4, 5=T5, 6=5++). Pick EXACTLY ONE Operating System (slot: os). Slot limits: os=1, frontal=3, face=1 (PL:2), hands=1 (with pk_amb:2), circulatory=3, nervous=3, skeleton=2 (with pk_ltc:3), skin=3, legs=1, arms=1.",
-          "7. quickhacks: Only when a Cyberdeck (osType: cyberdeck) is equipped (max 8 entries, tier 1..5 where 5=T5*). Leave empty {} for Sandevistan, Berserk, or Chrome Compressor.",
-          "8. weapons: Object { \"<wpn_id>\": <tier> } with tier 1..6 (6=5++).",
-          "9. relic: Only for mode \"60\" (max 15 points total, values 1..max). Leave empty {} for mode \"50\".",
+          "PHASE 1 — MANDATORY COMPLETENESS AUDIT (CHECK BEFORE GENERATING JSON):",
+          "Verify that the planned build covers ALL of the following:",
+          "A) ATTRIBUTES: All 5 keys (attr_int, attr_tech, attr_ref, attr_body, attr_cool) between 3-20; sum equals 22 + (level - 1) (81 at Lv.60 / 71 at Lv.50) with no wasted/unspent points.",
+          "B) PERKS: Spend available perk points (~75-83 at Lv.60, ~60-70 at Lv.50). Every perk MUST meet its Attribute tier (T4/T9/T15/T20) AND include every prerequisite perk (req) down to the root node.",
+          "C) CYBERWARE (ALL 10 SLOTS): Check every slot — os (EXACTLY 1 Operating System), frontal (up to 3), face (1, PL: 2), hands (1, with pk_amb: 2), circulatory (up to 3), nervous (up to 3), skeleton (up to 2, with pk_ltc: 3), skin (up to 3), legs (1, e.g. cw_rt), arms (1, e.g. cw_mw/cw_gor/cw_man/cw_pls). Do NOT leave essential slots empty if Cyberware Capacity allows. Respect total Capacity (base + Engineer + pk_ren + pk_edge +50 + cw_ccmp +70).",
+          "D) QUICKHACKS: If osType is 'cyberdeck', equip up to 8 synergistic Quickhacks (tier 1..5, 5=T5*). If Sandevistan, Berserk, or Chrome Compressor, quickhacks MUST be {}.",
+          "E) WEAPONS: Include 1-3 synergistic weapons (tier 1..6, 6=5++) matching the build's Attributes and Perks.",
+          "F) RELIC (mode '60' only): Spend up to 15 Relic points across synergistic nodes. For mode '50', relic MUST be {} and NO [PL] items may be used.",
+          "",
+          "PHASE 2 — GAP HANDLING & OUTPUT FORMAT:",
+          "- If the planned build was MISSING any required elements (e.g. unspent Attribute/Relic points, missing prerequisite perks, empty Cyberware slots like Legs/Face/Skin, missing Quickhacks or Weapons): FIRST list the missing/incomplete items and how you auto-completed them in 2-5 short bullet points so the user knows what was added, THEN output the complete JSON code block.",
+          "- If the build is already 100% complete, output ONLY the ```json ... ``` code block.",
+          "- NEVER invent IDs: use ONLY the exact IDs listed below.",
           "",
           "JSON SCHEMA & EXAMPLE:",
+          "```json",
           "{",
           "  \"name\": \"BUILD NAME (MAX 48 CHARS)\",",
           "  \"mode\": \"60\",",
@@ -5342,23 +5346,28 @@
           "  \"weapons\": { \"wpn_byak\": 6 },",
           "  \"relic\": { \"rel_va\": 3, \"rel_ml\": 1 }",
           "}",
+          "```",
           "",
           "=== VALID DATABASE IDS (PATCH 2.51) ==="
         ] : [
-          "AUFGABE: Konvertiere das zuvor geplante Cyberpunk 2077 (Patch 2.51) Build in ein direkt importierbares JSON für das 'CP2077 // v2.51 Modular Build HUD'.",
+          "AUFGABE: Prüfe das zuvor geplante Cyberpunk 2077 (Patch 2.51) Build auf vollständige Spielbarkeit, ergänze fehlende Elemente synergetisch und gib ein direkt importierbares JSON für das 'CP2077 // v2.51 Modular Build HUD' aus.",
           "",
-          "STRIKTE REGELN:",
-          "1. Gib AUSSCHLIESSLICH einen einzigen gültigen JSON-Codeblock ohne Erklärtext davor oder danach aus.",
-          "2. Verwende NUR die unten gelisteten exakten IDs (keine eigenen oder erfundenen IDs).",
-          "3. mode: \"60\" für Phantom Liberty (Level 1-60, max. 81 Attributpunkte) oder \"50\" für Base Game (Level 1-50, max. 71 Attributpunkte, keine [PL]-Items, relic: {}).",
-          "4. attrs: Immer alle 5 Keys (attr_int, attr_tech, attr_ref, attr_body, attr_cool), Werte 3-20. Summe <= 22 + (level - 1).",
-          "5. perks: Objekt { \"<perk_id>\": <rang> } mit Rang 1..max. Attribut-Tier (T4/T9/T15/T20) und alle Voraussetzungen (req) mit aufnehmen.",
-          "6. cyberware: Objekt { \"<cw_id>\": <tier> } mit Tier 1..6 (1=T1, 2=T2, 3=T3, 4=T4, 5=T5, 6=5++). GENAU EIN Operating System (slot: os) auswählen. Slot-Limits: os=1, frontal=3, face=1 (PL:2), hands=1 (mit pk_amb:2), circulatory=3, nervous=3, skeleton=2 (mit pk_ltc:3), skin=3, legs=1, arms=1.",
-          "7. quickhacks: Nur wenn ein Cyberdeck (osType: cyberdeck) ausgerüstet ist (max. 8 Einträge, Tier 1..5, wobei 5=T5*). Bei Sandevistan, Berserk oder Chrome Compressor zwingend leer lassen: {}.",
-          "8. weapons: Objekt { \"<wpn_id>\": <tier> } mit Tier 1..6 (6=5++).",
-          "9. relic: Nur bei mode \"60\" (max. 15 Punkte gesamt, Werte 1..max). Bei mode \"50\" leer lassen: {}.",
+          "PHASE 1 — PFLICHT-VOLLSTÄNDIGKEITSPRÜFUNG (VOR DER JSON-AUSGABE CHECKEN):",
+          "Prüfe, ob das geplante Build ALLE folgenden Punkte abdeckt:",
+          "A) ATTRIBUTE: Alle 5 Keys (attr_int, attr_tech, attr_ref, attr_body, attr_cool) zwischen 3-20; Summe = 22 + (level - 1) (81 bei Lv.60 / 71 bei Lv.50), keine ungenutzten Punkte.",
+          "B) PERKS: Verfügbare Perk-Punkte sinnvoll ausschöpfen (~75-83 bei Lv.60, ~60-70 bei Lv.50). Jeder Perk MUSS sein Attribut-Tier (T4/T9/T15/T20) erfüllen UND alle Voraussetzungen (req) bis zum Wurzel-Knoten enthalten.",
+          "C) CYBERWARE (ALLE 10 SLOTS): Prüfe jeden Slot — os (GENAU 1 Operating System), frontal (bis 3), face (1, PL: 2), hands (1, mit pk_amb: 2), circulatory (bis 3), nervous (bis 3), skeleton (bis 2, mit pk_ltc: 3), skin (bis 3), legs (1, z. B. cw_rt), arms (1, z. B. cw_mw/cw_gor/cw_man/cw_pls). Wichtige Slots NICHT leer lassen, sofern Cyberware-Kapazität verfügbar ist. Kapazitätslimit beachten (Basis + Engineer + pk_ren + pk_edge +50 + cw_ccmp +70).",
+          "D) QUICKHACKS: Bei Cyberdeck (osType: cyberdeck) bis zu 8 synergetische Quickhacks (Tier 1..5, 5=T5*). Bei Sandevistan, Berserk oder Chrome Compressor zwingend {}.",
+          "E) WAFFEN: 1-3 synergetische Waffen (Tier 1..6, 6=5++) passend zu Attributen & Perks.",
+          "F) RELIC (nur mode '60'): Bis zu 15 Relic-Punkte synergetisch verteilen. Bei mode '50' zwingend relic: {} und KEINE [PL]-Items.",
+          "",
+          "PHASE 2 — UMGANG MIT LÜCKEN & AUSGABEFORMAT:",
+          "- Falls im geplanten Build noch Elemente FEHLTEN oder unvollständig waren (z. B. offene Attribut-/Relic-Punkte, fehlende Prerequisite-Perks, leere Cyberware-Slots wie Legs/Face/Skin, fehlende Quickhacks oder Waffen): Liste ZUERST in 2-5 kurzen Stichpunkten auf, was gefehlt hat und was du automatisch ergänzt hast, damit der Nutzer informiert ist — und gib DARUNTER den vollständigen, importierbaren JSON-Codeblock aus.",
+          "- Falls das Build bereits zu 100 % vollständig ist, gib AUSSCHLIESSLICH den ```json ... ``` Codeblock aus.",
+          "- NIEMALS eigene IDs erfinden: Verwende NUR die unten gelisteten exakten IDs.",
           "",
           "JSON-SCHEMA & BEISPIEL:",
+          "```json",
           "{",
           "  \"name\": \"BUILD NAME (MAX 48 ZEICHEN)\",",
           "  \"mode\": \"60\",",
@@ -5371,6 +5380,7 @@
           "  \"weapons\": { \"wpn_byak\": 6 },",
           "  \"relic\": { \"rel_va\": 3, \"rel_ml\": 1 }",
           "}",
+          "```",
           "",
           "=== GÜLTIGE DATENBANK-IDS (PATCH 2.51) ==="
         ];
@@ -5440,9 +5450,21 @@
         }
       });
 
+      function extractJsonPayload(rawText) {
+        const trimmed = String(rawText || "").trim();
+        const fenceMatch = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+        if (fenceMatch && fenceMatch[1]) return fenceMatch[1].trim();
+        const firstBrace = trimmed.indexOf("{");
+        const lastBrace = trimmed.lastIndexOf("}");
+        if (firstBrace !== -1 && lastBrace > firstBrace) {
+          return trimmed.slice(firstBrace, lastBrace + 1);
+        }
+        return trimmed;
+      }
+
       document.getElementById("btn-json-import").addEventListener("click", () => {
         try {
-          const parsed = JSON.parse(jsonArea.value);
+          const parsed = JSON.parse(extractJsonPayload(jsonArea.value));
           currentBuild = sanitizeBuild(parsed);
           currentBuild.id = "imported_" + Date.now();
           persistCurrentBuild();
